@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Notifications · Staffinc CX Design System</title>
+  <link rel="icon" type="image/png" href="../assets/img/staffinc-icon.png">
+  <link rel="apple-touch-icon" href="../assets/img/staffinc-icon.png">
+  <link href="../assets/css/material-dashboard.css" rel="stylesheet">
+  <link href="../assets/css/nucleo-icons.css" rel="stylesheet">
+  <link href="../assets/css/staffinc-theme.css" rel="stylesheet">
+</head>
+
+<body data-staffinc-page="notifications"
+  data-staffinc-breadcrumb='[{"label":"Staffinc CX","href":"dashboard.html"},{"label":"Design System"},{"label":"Notifications"}]'>
+
+  <main class="main-content position-relative max-height-vh-100 h-100">
+    <div class="container-fluid py-3 px-3 px-md-4">
+
+      <div class="staffinc-page-head">
+        <h1>Notifications</h1>
+        <p>Feedback patterns: alerts, toasts, modals, loading states and notification lists.</p>
+      </div>
+
+      <div class="row g-3">
+        <!-- Toasts -->
+        <div class="col-lg-6">
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="card-title">Toast notifications</h6>
+              <span class="card-subtitle">Transient feedback, bottom-right corner</span>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2 mb-4">
+                <button class="btn btn-soft-success" onclick="StaffincUI.showToast({title:'Success',message:'Record saved successfully.',type:'success'})">Success toast</button>
+                <button class="btn btn-soft-info" onclick="StaffincUI.showToast({title:'Info',message:'New version available.',type:'info'})">Info toast</button>
+                <button class="btn btn-soft-warning" onclick="StaffincUI.showToast({title:'Warning',message:'Session expires in 5 minutes.',type:'warning'})">Warning toast</button>
+                <button class="btn btn-soft-danger" onclick="StaffincUI.showToast({title:'Error',message:'Upload failed. Please retry.',type:'danger'})">Error toast</button>
+              </div>
+              <h6 class="text-sm mb-2">Custom toast</h6>
+              <form id="toastForm" class="row g-2 align-items-end" onsubmit="return false;">
+                <div class="col-sm-5">
+                  <label class="form-label" for="toastTitle">Title</label>
+                  <input type="text" class="form-control form-control-sm" id="toastTitle" value="Deployment update">
+                </div>
+                <div class="col-sm-7">
+                  <label class="form-label" for="toastMsg">Message</label>
+                  <input type="text" class="form-control form-control-sm" id="toastMsg" value="Batch B-2412 completed.">
+                </div>
+                <div class="col-sm-5">
+                  <label class="form-label" for="toastType">Type</label>
+                  <select class="form-select form-select-sm" id="toastType">
+                    <option value="success">Success</option>
+                    <option value="info">Info</option>
+                    <option value="warning">Warning</option>
+                    <option value="danger">Danger</option>
+                  </select>
+                </div>
+                <div class="col-sm-7">
+                  <button class="btn btn-primary btn-sm w-100" onclick="showCustomToast()">
+                    <i class="material-icons-round align-text-bottom me-1" style="font-size:1rem" aria-hidden="true">send</i>Show toast
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h6 class="card-title">Loading states</h6>
+              <span class="card-subtitle">Spinners, loading buttons, overlay</span>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-3 align-items-center mb-4">
+                <div class="spinner-border staffinc-spinner" role="status"><span class="visually-hidden">Loading</span></div>
+                <div class="spinner-border staffinc-spinner text-success" role="status"><span class="visually-hidden">Loading</span></div>
+                <div class="spinner-border staffinc-spinner" style="width:2.5rem;height:2.5rem;border-width:.2em;" role="status"><span class="visually-hidden">Loading</span></div>
+                <div class="spinner-grow staffinc-spinner" role="status"><span class="visually-hidden">Loading</span></div>
+              </div>
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary" id="overlayBtn" onclick="overlayDemo(this)">
+                  <span class="btn-label">Run async demo</span>
+                </button>
+              </div>
+              <div class="position-relative mt-3 border rounded-3 d-none" id="overlayBox"
+                style="border-color:var(--staffinc-border) !important;height:7rem;">
+                <div class="position-absolute top-50 start-50 translate-middle d-flex flex-column align-items-center gap-2" id="overlaySpinner" style="z-index:2;">
+                  <div class="spinner-border staffinc-spinner" role="status"><span class="visually-hidden">Loading</span></div>
+                  <span class="text-xs text-secondary">Loading data…</span>
+                </div>
+                <div class="position-absolute top-50 start-50 translate-middle text-center d-none" id="overlayDone" style="z-index:2;">
+                  <i class="material-icons-round text-success" style="font-size:2rem" aria-hidden="true">check_circle</i>
+                  <div class="text-xs text-secondary mt-1">Finished in 1.8s</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alerts + modals -->
+        <div class="col-lg-6">
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="card-title">Alerts</h6>
+              <span class="card-subtitle">Inline, persistent messages</span>
+            </div>
+            <div class="card-body">
+              <div class="alert alert-primary" role="alert">
+                <div class="d-flex gap-2">
+                  <i class="material-icons-round" style="font-size:1.25rem" aria-hidden="true">tips_and_updates</i>
+                  <div>
+                    <div class="alert-heading mb-1">Brand notice</div>
+                    <span class="text-sm">Alerts support a heading, icon and <a href="javascript:;" class="alert-link">action link</a>.</span>
+                  </div>
+                </div>
+              </div>
+              <div class="alert alert-success d-flex align-items-center gap-2" role="alert">
+                <i class="material-icons-round" style="font-size:1.25rem" aria-hidden="true">check_circle</i>
+                <span class="text-sm">Monthly WBR report generated.</span>
+              </div>
+              <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+                <i class="material-icons-round" style="font-size:1.25rem" aria-hidden="true">warning_amber</i>
+                <span class="text-sm">5 deployments exceed the SLA threshold.</span>
+              </div>
+              <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center gap-2 mb-0" role="alert">
+                <i class="material-icons-round" style="font-size:1.25rem" aria-hidden="true">error</i>
+                <span class="text-sm me-auto">API rate limit reached.</span>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h6 class="card-title">Modals</h6>
+              <span class="card-subtitle">Form modal &amp; confirmation dialog</span>
+            </div>
+            <div class="card-body">
+              <div class="d-flex flex-wrap gap-2">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#notifFormModal">
+                  <i class="material-icons-round align-text-bottom me-1" style="font-size:1.125rem">edit_note</i>Open form modal
+                </button>
+                <button class="btn btn-soft-danger" data-bs-toggle="modal" data-bs-target="#notifDeleteModal">
+                  <i class="material-icons-round align-text-bottom me-1" style="font-size:1.125rem">delete</i>Confirmation dialog
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification list -->
+        <div class="col-lg-6">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title">Notification panel</h6>
+                <span class="card-subtitle">Same pattern as the navbar dropdown</span>
+              </div>
+              <button class="btn btn-soft-grey btn-sm" id="markReadBtn" onclick="markAllRead()">Mark all read</button>
+            </div>
+            <ul class="list-group list-group-flush" id="notifList">
+              <li class="list-group-item d-flex gap-2 align-items-start" data-unread="1">
+                <span class="icon-chip icon-chip-sm icon-chip-success"><i class="material-icons-round" aria-hidden="true">check_circle</i></span>
+                <span class="flex-grow-1">
+                  <span class="text-sm cell-primary d-block">Batch B-2412 completed</span>
+                  <span class="text-xs text-secondary">12 minutes ago</span>
+                </span>
+                <span class="notif-unread-dot" style="width:8px;height:8px;border-radius:50%;background:var(--staffinc-primary);margin-top:.5rem;"></span>
+              </li>
+              <li class="list-group-item d-flex gap-2 align-items-start" data-unread="1">
+                <span class="icon-chip icon-chip-sm icon-chip-warning"><i class="material-icons-round" aria-hidden="true">pending</i></span>
+                <span class="flex-grow-1">
+                  <span class="text-sm cell-primary d-block">3 onboarding tasks need review</span>
+                  <span class="text-xs text-secondary">1 hour ago</span>
+                </span>
+                <span class="notif-unread-dot" style="width:8px;height:8px;border-radius:50%;background:var(--staffinc-primary);margin-top:.5rem;"></span>
+              </li>
+              <li class="list-group-item d-flex gap-2 align-items-start" data-unread="1">
+                <span class="icon-chip icon-chip-sm icon-chip-info"><i class="material-icons-round" aria-hidden="true">person_add</i></span>
+                <span class="flex-grow-1">
+                  <span class="text-sm cell-primary d-block">Lina Nuraini joined Employee Lifecycle</span>
+                  <span class="text-xs text-secondary">Yesterday</span>
+                </span>
+                <span class="notif-unread-dot" style="width:8px;height:8px;border-radius:50%;background:var(--staffinc-primary);margin-top:.5rem;"></span>
+              </li>
+              <li class="list-group-item d-flex gap-2 align-items-start" data-unread="0">
+                <span class="icon-chip icon-chip-sm icon-chip-grey"><i class="material-icons-round" aria-hidden="true">build</i></span>
+                <span class="flex-grow-1">
+                  <span class="text-sm cell-primary d-block">Maintenance window completed</span>
+                  <span class="text-xs text-secondary">2 days ago</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Form modal -->
+  <div class="modal fade" id="notifFormModal" tabindex="-1" aria-labelledby="notifFormModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="notifFormModalLabel">Create notification</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="nmTitle">Title <span class="required">*</span></label>
+            <input type="text" class="form-control" id="nmTitle" placeholder="Notification title">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="nmMessage">Message</label>
+            <textarea class="form-control" id="nmMessage" rows="3" placeholder="Notification body…"></textarea>
+          </div>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="nmPush" checked>
+            <label class="form-check-label" for="nmPush">Send as push notification</label>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="StaffincUI.showToast({title:'Sent',message:'Notification broadcast queued.',type:'success'})">Broadcast</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div class="modal fade" id="notifDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <span class="icon-chip icon-chip-danger mb-3"><i class="material-icons-round" aria-hidden="true">delete_forever</i></span>
+          <h5 style="font-size:1rem;margin-bottom:.25rem;">Clear notification history?</h5>
+          <p class="text-secondary mb-3" style="font-size:.8125rem;">All read notifications will be removed.</p>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-danger" data-bs-dismiss="modal" onclick="StaffincUI.showToast({title:'Cleared',message:'Read notifications removed.',type:'danger'})">Clear</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Keep</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/core/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/staffinc-layout.js"></script>
+  <script src="../assets/js/material-dashboard.js"></script>
+
+  <script>
+    function showCustomToast() {
+      StaffincUI.showToast({
+        title: document.getElementById('toastTitle').value || 'Staffinc CX',
+        message: document.getElementById('toastMsg').value,
+        type: document.getElementById('toastType').value
+      });
+    }
+
+    /* Overlay loading demo */
+    function overlayDemo(btn) {
+      var box = document.getElementById('overlayBox');
+      var spinner = document.getElementById('overlaySpinner');
+      var done = document.getElementById('overlayDone');
+      var label = btn.querySelector('.btn-label');
+      btn.disabled = true;
+      label.textContent = 'Running…';
+      box.classList.remove('d-none');
+      spinner.classList.remove('d-none');
+      done.classList.add('d-none');
+      setTimeout(function () {
+        spinner.classList.add('d-none');
+        done.classList.remove('d-none');
+        btn.disabled = false;
+        label.textContent = 'Run async demo';
+        StaffincUI.showToast({ title: 'Async demo', message: 'Task finished.', type: 'success' });
+      }, 1800);
+    }
+
+    /* Mark all read */
+    function markAllRead() {
+      var dots = document.querySelectorAll('#notifList .notif-unread-dot');
+      dots.forEach(function (d) { d.remove(); });
+      document.querySelectorAll('#notifList [data-unread="1"]').forEach(function (li) {
+        li.setAttribute('data-unread', '0');
+        li.classList.add('bg-white');
+      });
+      StaffincUI.showToast({ title: 'All read', message: 'Notifications marked as read.', type: 'info' });
+    }
+  </script>
+</body>
+
+</html>

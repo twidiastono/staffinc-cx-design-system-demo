@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Staffinc CX Design System — Demo</title>
+  <meta name="description" content="Interactive demo of the Staffinc CX Design System v1.3 — Bootstrap 5 UI foundation for all Staffinc CX applications.">
+  <link rel="icon" type="image/png" href="assets/img/staffinc-icon.png">
+  <link rel="apple-touch-icon" href="assets/img/staffinc-icon.png">
+  <link href="assets/css/material-dashboard.css" rel="stylesheet">
+  <link href="assets/css/staffinc-theme.css" rel="stylesheet">
+  <style>
+    .demo-hub { max-width: 68rem; margin: 0 auto; padding: 2.5rem 1rem 3rem; }
+    .demo-hub-head { text-align: center; margin-bottom: 2rem; }
+    .demo-hub-head img { height: 40px; width: auto; margin-bottom: 1rem; }
+    .demo-hub-head h1 { font-size: 1.5rem; font-weight: 700; color: var(--staffinc-text); margin-bottom: .25rem; }
+    .demo-hub-head .ver {
+      display: inline-block; font-size: .6875rem; font-weight: 600; letter-spacing: .04em;
+      background: var(--staffinc-primary-soft); color: var(--staffinc-primary-deep);
+      border-radius: 999px; padding: .125rem .625rem; margin-bottom: .75rem;
+    }
+    .demo-hub-head p.tagline { font-size: .8125rem; color: var(--staffinc-grey-text); letter-spacing: .08em; text-transform: uppercase; }
+    .demo-card {
+      display: flex; align-items: flex-start; gap: .875rem; height: 100%;
+      text-decoration: none; color: inherit;
+      transition: box-shadow var(--staffinc-transition), transform var(--staffinc-transition);
+    }
+    .demo-card:hover { box-shadow: var(--staffinc-shadow-hover); transform: translateY(-2px); }
+    .demo-card .demo-card-title { font-size: .9375rem; font-weight: 600; color: var(--staffinc-text); margin-bottom: .125rem; }
+    .demo-card .demo-card-desc { font-size: .75rem; color: var(--staffinc-grey-text); line-height: 1.45; }
+    .demo-card .demo-card-go { margin-left: auto; color: var(--staffinc-grey); font-size: 1.125rem; }
+    .demo-card:hover .demo-card-go { color: var(--staffinc-primary-deep); }
+    .demo-hub-foot { text-align: center; margin-top: 2.25rem; font-size: .75rem; color: var(--staffinc-grey); }
+    .demo-hub-foot strong { color: var(--staffinc-grey-text); }
+  </style>
+</head>
+
+<body>
+  <div class="demo-hub">
+    <div class="demo-hub-head">
+      <img src="assets/img/staffinc-cx.png" alt="Staffinc CX"
+        onerror="this.onerror=null;this.src='assets/img/staffinc-cx.webp';">
+      <div class="ver">DESIGN SYSTEM v1.3</div>
+      <h1>Staffinc CX Design System — Interactive Demo</h1>
+      <p class="tagline">One Brand · One Design System · Multiple Applications</p>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="card demo-card" href="pages/dashboard.html">
+          <span class="icon-chip-primary"><i class="material-icons-round" aria-hidden="true">space_dashboard</i></span>
+          <span>
+            <span class="demo-card-title">Dashboard</span>
+            <span class="demo-card-desc">KPI cards, deployment performance chart, task distribution, activity timeline &amp; team summary.</span>
+          </span>
+          <i class="material-icons-round demo-card-go" aria-hidden="true">chevron_right</i>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="card demo-card" href="pages/components.html">
+          <span class="icon-chip-primary"><i class="material-icons-round" aria-hidden="true">design_services</i></span>
+          <span>
+            <span class="demo-card-title">Components</span>
+            <span class="demo-card-desc">Main catalogue — colors, typography, buttons, badges, alerts, forms, tables, feedback, icons.</span>
+          </span>
+          <i class="material-icons-round demo-card-go" aria-hidden="true">chevron_right</i>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="card demo-card" href="pages/forms.html">
+          <span class="icon-chip-primary"><i class="material-icons-round" aria-hidden="true">dynamic_form</i></span>
+          <span>
+            <span class="demo-card-title">Forms</span>
+            <span class="demo-card-desc">All input types, multi-select, date, file dropzone, toggle &amp; validation patterns.</span>
+          </span>
+          <i class="material-icons-round demo-card-go" aria-hidden="true">chevron_right</i>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="card demo-card" href="pages/tables.html">
+          <span class="icon-chip-primary"><i class="material-icons-round" aria-hidden="true">table_chart</i></span>
+          <span>
+            <span class="demo-card-title">Tables</span>
+            <span class="demo-card-desc">Data table with search, filter, sorting, pagination, bulk selection &amp; CSV export.</span>
+          </span>
+          <i class="material-icons-round demo-card-go" aria-hidden="true">chevron_right</i>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="card demo-card" href="pages/notifications.html">
+          <span class="icon-chip-primary"><i class="material-icons-round" aria-hidden="true">notifications</i></span>
+          <span>
+            <span class="demo-card-title">Notifications</span>
+            <span class="demo-card-desc">Toasts, alerts, modals, confirm dialogs, loading, skeleton &amp; state blocks.</span>
+          </span>
+          <i class="material-icons-round demo-card-go" aria-hidden="true">chevron_right</i>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="card demo-card" href="pages/login.html">
+          <span class="icon-chip-primary"><i class="material-icons-round" aria-hidden="true">login</i></span>
+          <span>
+            <span class="demo-card-title">Authentication</span>
+            <span class="demo-card-desc">Login, forgot password &amp; reset password pages (also try Profile &amp; 404 below).</span>
+          </span>
+          <i class="material-icons-round demo-card-go" aria-hidden="true">chevron_right</i>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="card demo-card" href="pages/profile.html">
+          <span class="icon-chip-grey"><i class="material-icons-round" aria-hidden="true">person</i></span>
+          <span>
+            <span class="demo-card-title">Profile</span>
+            <span class="demo-card-desc">Profile header, personal info form, account activity &amp; security settings.</span>
+          </span>
+          <i class="material-icons-round demo-card-go" aria-hidden="true">chevron_right</i>
+        </a>
+      </div>
+      <div class="col-12 col-md-6 col-xl-4">
+        <a class="card demo-card" href="pages/404.html">
+          <span class="icon-chip-grey"><i class="material-icons-round" aria-hidden="true">sentiment_dissatisfied</i></span>
+          <span>
+            <span class="demo-card-title">Error 404</span>
+            <span class="demo-card-desc">Not-found page with illustration, rendered inside the full application layout.</span>
+          </span>
+          <i class="material-icons-round demo-card-go" aria-hidden="true">chevron_right</i>
+        </a>
+      </div>
+    </div>
+
+    <div class="demo-hub-foot">
+      © 2026 <strong>Staffinc CX</strong> — Design System v1.3.0 · Built on Material Dashboard 2 (Creative Tim, MIT)<br>
+      Demo data is illustrative only — no backend, no database, no personal data.
+    </div>
+  </div>
+</body>
+
+</html>

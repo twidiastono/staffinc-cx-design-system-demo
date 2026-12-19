@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Profile · Staffinc CX Design System</title>
+  <link rel="icon" type="image/png" href="../assets/img/staffinc-icon.png">
+  <link rel="apple-touch-icon" href="../assets/img/staffinc-icon.png">
+  <link href="../assets/css/material-dashboard.css" rel="stylesheet">
+  <link href="../assets/css/nucleo-icons.css" rel="stylesheet">
+  <link href="../assets/css/staffinc-theme.css" rel="stylesheet">
+</head>
+
+<body data-staffinc-page="profile"
+  data-staffinc-breadcrumb='[{"label":"Staffinc CX","href":"dashboard.html"},{"label":"Account"},{"label":"Profile"}]'>
+
+  <main class="main-content position-relative max-height-vh-100 h-100">
+    <div class="container-fluid py-3 px-3 px-md-4">
+
+      <div class="staffinc-page-head">
+        <h1>Profile</h1>
+        <p>Account information, preferences and activity.</p>
+      </div>
+
+      <!-- Profile header -->
+      <div class="card mb-3">
+        <div class="profile-header">
+          <span class="avatar profile-avatar staffinc-avatar-initials" aria-hidden="true">AU</span>
+          <div class="flex-grow-1">
+            <h2 style="font-size:1.25rem;margin-bottom:.25rem;">Admin User</h2>
+            <p class="text-secondary mb-2" style="font-size:.875rem;">Super Admin · PT Kita Mitra Indonesia (Staffinc CX)</p>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge badge-soft-primary">Super Admin</span>
+              <span class="badge badge-soft-success badge-dot">Verified</span>
+              <span class="badge badge-soft-secondary">Jakarta, ID</span>
+            </div>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+              <i class="material-icons-round align-text-bottom me-1" style="font-size:1.125rem">edit</i>Edit profile
+            </button>
+            <button class="btn btn-secondary" onclick="StaffincUI.showToast({title:'Shared',message:'Profile link copied to clipboard.',type:'info'})">
+              <i class="material-icons-round align-text-bottom me-1" style="font-size:1.125rem">share</i>Share
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Personal info -->
+        <div class="col-lg-7">
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="card-title">Personal information</h6>
+              <span class="card-subtitle">Changes are saved to the Employee Lifecycle app</span>
+            </div>
+            <div class="card-body">
+              <form id="profileForm" onsubmit="return false;">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="pName">Full name</label>
+                    <input type="text" class="form-control" id="pName" value="Admin User">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="pEmail">Email</label>
+                    <input type="email" class="form-control" id="pEmail" value="admin@staffinc.co.id">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="pPhone">Phone</label>
+                    <input type="tel" class="form-control" id="pPhone" value="+62 812 3456 7890">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="pLocation">Location</label>
+                    <input type="text" class="form-control" id="pLocation" value="Jakarta, Indonesia">
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="pBio">Bio</label>
+                    <textarea class="form-control" id="pBio" rows="2">Design system owner at Staffinc CX.</textarea>
+                  </div>
+                </div>
+                <div class="d-flex gap-2 mt-4">
+                  <button type="submit" class="btn btn-primary" onclick="StaffincUI.showToast({title:'Saved',message:'Profile updated successfully.',type:'success'})">Save changes</button>
+                  <button type="button" class="btn btn-secondary" onclick="StaffincUI.showToast({title:'Reverted',message:'Fields restored to last saved values.',type:'info'})">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h6 class="card-title">Account activity</h6>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-items-center mb-0">
+                <thead>
+                  <tr>
+                    <th>Event</th>
+                    <th>Detail</th>
+                    <th>When</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="cell-primary">Signed in</span></td>
+                    <td>Chrome · macOS</td>
+                    <td class="text-secondary" style="font-size:.75rem;">Today, 09:41</td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-primary">Password changed</span></td>
+                    <td> via reset flow</td>
+                    <td class="text-secondary" style="font-size:.75rem;">12 Nov 2026</td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-primary">Role updated</span></td>
+                    <td>Super Admin by Owner</td>
+                    <td class="text-secondary" style="font-size:.75rem;">03 Sep 2026</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="col-lg-5">
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="card-title">Account &amp; security</h6>
+            </div>
+            <div class="card-body">
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="sec2fa" checked onchange="prefToast(this,'Two-factor authentication')">
+                <label class="form-check-label" for="sec2fa">Two-factor authentication</label>
+                <div class="form-text">Required for Super Admin accounts.</div>
+              </div>
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="secLogin" checked onchange="prefToast(this,'Login alerts')">
+                <label class="form-check-label" for="secLogin">Email me about new sign-ins</label>
+              </div>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="secActivity" onchange="prefToast(this,'Activity digest')">
+                <label class="form-check-label" for="secActivity">Weekly activity digest</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="card-title">Notification preferences</h6>
+            </div>
+            <div class="card-body">
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="nP1" checked onchange="prefToast(this,'Task notifications')">
+                <label class="form-check-label" for="nP1">Task assignments</label>
+              </div>
+              <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" id="nP2" checked onchange="prefToast(this,'SLA alerts')">
+                <label class="form-check-label" for="nP2">SLA alerts</label>
+              </div>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="nP3" onchange="prefToast(this,'Weekly summary')">
+                <label class="form-check-label" for="nP3">Weekly summary</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h6 class="card-title">Danger zone</h6>
+            </div>
+            <div class="card-body">
+              <p class="text-sm text-secondary mb-3">Deactivating hides your account from all Staffinc CX applications.</p>
+              <button class="btn btn-soft-danger" data-bs-toggle="modal" data-bs-target="#deactivateModal">Deactivate account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Edit profile modal -->
+  <div class="modal fade" id="editProfileModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit profile photo</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="file-drop" onclick="StaffincUI.showToast({title:'Upload',message:'File picker would open here.',type:'info'})">
+            <i class="material-icons-round" aria-hidden="true">add_a_photo</i>
+            Upload a new avatar (JPG/PNG, max 2 MB)
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" onclick="StaffincUI.showToast({title:'Updated',message:'Avatar updated.',type:'success'})">Upload</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Deactivate confirmation -->
+  <div class="modal fade" id="deactivateModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-body text-center p-4">
+          <span class="icon-chip icon-chip-danger mb-3"><i class="material-icons-round" aria-hidden="true">person_off</i></span>
+          <h5 style="font-size:1rem;margin-bottom:.25rem;">Deactivate account?</h5>
+          <p class="text-secondary mb-3" style="font-size:.8125rem;">You can reactivate anytime by contacting the owner.</p>
+          <div class="d-grid gap-2">
+            <button type="button" class="btn btn-danger" data-bs-dismiss="modal" onclick="StaffincUI.showToast({title:'Deactivated',message:'Account queued for deactivation.',type:'danger'})">Deactivate</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/core/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/staffinc-layout.js"></script>
+  <script src="../assets/js/material-dashboard.js"></script>
+
+  <script>
+    function prefToast(input, label) {
+      StaffincUI.showToast({
+        title: label,
+        message: label + (input.checked ? ' enabled.' : ' disabled.'),
+        type: input.checked ? 'success' : 'info'
+      });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+# Staffinc CX Design System — Bootstrap Template v1.2
+
+Reusable UI Design System untuk seluruh aplikasi internal **Staffinc CX**, dibangun di atas
+[Material Dashboard 2 Free (Creative Tim, MIT)](https://www.creative-tim.com/product/material-dashboard)
+dengan branding resmi Staffinc CX.
+
+> **ONE BRAND. ONE DESIGN SYSTEM. MULTIPLE APPLICATIONS.**
+> Template ini adalah fondasi UI/UX resmi — bukan sekadar demo dashboard. Project baru
+> (Workplace Workflow, Merchant Mapping, Employee Lifecycle, Deployment Management, CCTV
+> Monitoring, dsb.) cukup mengambil template ini dan mengembangkan fitur bisnis di atasnya.
+
+- **Versi:** 1.2.0
+- **Stack:** HTML + Bootstrap 5 + CSS + vanilla JS (tanpa build step, tanpa dependency)
+- **License:** MIT (source template Creative Tim) + branding Staffinc CX
+
+---
+
+## 1. Quick Start
+
+Tidak ada instalasi dependency. Yang dibutuhkan hanya **static file server**.
+
+```bash
+# Masuk ke folder project
+cd staffinc-cx-design-system
+
+# Jalankan dev server di port 8090 (default)
+python3 -m http.server 8090
+# atau
+npm start            # sama dengan python3 -m http.server 8090
+# atau jika port 8090 dipakai project lain
+npm run serve:8091   # fallback ke 8091
+```
+
+Lalu buka: **http://localhost:8090** — `index.html` otomatis redirect ke
+`pages/dashboard.html`.
+
+> Kebijakan port: **8090** adalah target utama (8080 dipakai project lain). Jika 8090
+> sedang digunakan, jalankan di **8091** tanpa menghentikan proses yang berjalan.
+> Port yang dipakai selalu dilaporkan saat menjalankan server.
+
+---
+
+## 2. Halaman yang Tersedia
+
+| # | Halaman | Path | Isi utama |
+|---|---------|------|-----------|
+| 1 | Dashboard | `pages/dashboard.html` | KPI cards (CountUp), Chart.js line & doughnut, activity timeline, recent activities, team summary |
+| 2 | Components | `pages/components.html` | **Katalog utama** — warna, tipografi, tombol, badge, alert, progress, card, form, tabel, feedback, ikon, navigasi |
+| 3 | Forms | `pages/forms.html` | Semua tipe input, multi-select, date, file dropzone, toggle, validasi |
+| 4 | Tables | `pages/tables.html` | Data table lengkap: search, filter, sort, pagination, bulk select, export CSV |
+| 5 | Notifications | `pages/notifications.html` | Toast, alert, modal, confirm dialog, loading state, skeleton, empty/error/success |
+| 6 | Authentication | `pages/login.html`, `forgot-password.html`, `reset-password.html` | Login, lupa password, reset password (+ strength meter) |
+| 7 | Profile | `pages/profile.html` | Profile header, form info, activity, security toggles, danger zone |
+| 8 | Error 404 | `pages/404.html` | Halaman error dengan ilustrasi |
+
+Demo credentials (halaman login): `admin@staffinc.co.id` / `demo123`.
+
+---
+
+## 3. Folder Structure
+
+```text
+staffinc-cx-design-system/
+│
+├── assets/
+│   ├── css/
+│   │   ├── material-dashboard.css      # Core CSS (source, tidak diubah)
+│   │   ├── nucleo-icons.css            # Nucleo icon fonts (source)
+│   │   ├── nucleo-svg.css              # Nucleo SVG helpers (source)
+│   │   └── staffinc-theme.css          # ★ THEME UTAMA — semua branding & komponen Staffinc
+│   │
+│   ├── js/
+│   │   ├── core/
+│   │   │   └── bootstrap.bundle.min.js # Bootstrap 5 (source)
+│   │   ├── material-dashboard.js       # Logic template (source; bind id di load time)
+│   │   ├── staffinc-layout.js          # ★ Shared layout: sidenav/navbar/footer/toast
+│   │   └── plugins/
+│   │       ├── chartjs.min.js          # Chart.js v4.4.5
+│   │       ├── countup.min.js          # CountUp v2 (animasi angka KPI)
+│   │       └── perfect-scrollbar.min.js
+│   │
+│   ├── img/
+│   │   ├── staffinc-cx.png             # Logo (1200×251, rasio asli dipertahankan)
+│   │   ├── staffinc-cx.webp            # Logo WebP q92 (fallback ringan)
+│   │   ├── staffinc-icon.png           # Favicon 32×32
+│   │   └── error-404.png               # Ilustrasi 404 (source)
+│   │
+│   └── fonts/
+│       ├── roboto-latin.woff2          # Roboto variable (lokal, semua weight)
+│       ├── material-icons-round.woff2  # Material Icons Round (lokal)
+│       └── nucleo*                     # Nucleo icon fonts (source)
+│
+├── pages/                              # 10 halaman demo (lihat tabel di atas)
+├── index.html                          # Redirect splash → pages/dashboard.html
+├── screenshots/                        # 16 screenshot hasil QA (desktop + mobile)
+├── QA-REPORT.md                        # Laporan 22 acceptance criteria
+├── DESIGN-SYSTEM.md                    # ★ Dokumentasi design system lengkap
+├── README.md                           # File ini
+└── package.json                        # Skrip serve; zero dependencies
+```
+
+**Aturan layer CSS (urutan muat wajib):**
+
+1. `material-dashboard.css` → 2. `nucleo-icons.css` / `nucleo-svg.css` → 3. `staffinc-theme.css`
+
+Theme selalu dimuat **terakhir** agar override token (`--bs-*`, warna, radius, shadow) menang
+tanpa `!important` yang berlebihan.
+
+**Aturan urutan script di tiap halaman (jika ada `<script>` di bawah body):**
+
+1. `core/bootstrap.bundle.min.js`
+2. `staffinc-layout.js` ← inject sidenav/navbar/footer **sebelum** MD script
+3. `material-dashboard.js` ← bind elemen layout by id saat load
+4. plugin halaman (chartjs, countup, …)
+
+---
+
+## 4. Konfigurasi Halaman (data attributes)
+
+Shared layout dikonfigurasi lewat atribut `<body>` — tidak ada duplikasi markup di tiap halaman:
+
+```html
+<body data-staffinc-page="tables"
+      data-staffinc-breadcrumb='["Data Management","Employee Tables"]'
+      data-staffinc-layout="app">   <!-- "auth" untuk halaman tanpa sidenav/navbar -->
+```
+
+| Attribute | Fungsi |
+|---|---|
+| `data-staffinc-page` | ID menu aktif (`dashboard`, `components`, `forms`, `tables`, `notifications`, `profile`, `login`, `404`) |
+| `data-staffinc-breadcrumb` | JSON array breadcrumb, contoh `["Home","Forms"]` |
+| `data-staffinc-layout` | `app` (default, full chrome) atau `auth` (halaman login tanpa sidebar/navbar) |
+
+---
+
+## 5. Asset Management
+
+- **Semua asset lokal** — tidak ada CDN untuk komponen inti (Google Fonts & Font Awesome dari
+  source template sudah dilokalkan/dihapus).
+- **Logo**: `staffinc-cx.png` dipakai default; `staffinc-cx.webp` otomatis dipakai jika PNG
+  gagal load (fallback `onerror` di `staffinc-layout.js` dan halaman auth). Rasio logo asli
+  (2127×445 ≈ 4.78:1) dipertahankan — jangan stretch.
+- **Favicon**: `assets/img/staffinc-icon.png` di-`<link rel="icon">` di semua halaman.
+- **Font**: Roboto variable + Material Icons Round dilokalisasi di `assets/fonts/`.
+  Ikon standar = **Material Icons Round** (`<i class="material-icons-round">name</i>`);
+  Nucleo tetap tersedia untuk kompatibilitas.
+- **Mengganti logo**: timpa `assets/img/staffinc-cx.png` (pertahankan rasio), atau ubah path
+  `BRAND.logo` di `assets/js/staffinc-layout.js`.
+- **Mengubah menu sidebar / user**: edit `NAV_GROUPS` dan `USER` di `assets/js/staffinc-layout.js`.
+
+---
+
+## 6. Development Server
+
+```bash
+# Cek port dulu
+lsof -i :8090            # macOS/Linux
+# Jalankan
+python3 -m http.server 8090 --bind 127.0.0.1
+```
+
+- Target: `http://localhost:8090`
+- Fallback: `8091` (jangan matikan proses lain yang sedang berjalan)
+- Tidak ada watcher/build — perubahan file langsung terlihat dengan refresh browser.
+
+---
+
+## 7. Troubleshooting
+
+| Gejala | Penyebab & solusi |
+|---|---|
+| Sidebar/navbar kosong | `staffinc-layout.js` harus dimuat **sebelum** `material-dashboard.js`. Cek urutan script. |
+| Sidebar tidak bisa ditutup/buka di mobile | Pastikan `material-dashboard.js` tetap ter-load (ia bind `#iconNavbarSidenav`, `#sidenav-main` saat parse). |
+| Warna masih pink/orange (warna default template) | `staffinc-theme.css` tidak ter-link, atau posisinya sebelum `material-dashboard.css`. |
+| Ikon kotak/teks muncul | Font Material Icons Round tidak ter-load — cek path `assets/fonts/material-icons-round.woff2`. |
+| Scroll utama tidak jalan, konten terpotong | `material-dashboard.js` menginisialisasi PerfectScrollbar pada `.main-content` — normal; scroll terjadi di dalam main content. |
+| Chart kosong | Chart.js hanya dibutuhkan di dashboard (`chartjs.min.js`). Pastikan bukan 404. |
+| Port 8090 used | Jalankan `python3 -m http.server 8091`, akses `http://localhost:8091`. |
+| Toast tidak muncul | Gunakan `StaffincUI.showToast({...})` dari `staffinc-layout.js` (Bootstrap 5 toast; plugin notify bawaan template sudah dilepas karena butuh jQuery). |
+
+---
+
+## 8. Browser Support
+
+Chrome/Edge/Safari/Firefox modern (last 2 versions). Mobile-first responsive:
+sidenav menjadi off-canvas di bawah **1200px** (perilaku template MD2), hamburger di navbar.
+
+---
+
+## 9. Credits & License
+
+- Dibangun di atas **Material Dashboard 2 Free v3.0.0** — Creative Tim (MIT License).
+- Branding, theme, layout system, dan dokumentasi: **Staffinc CX**.
+- Chart.js v4.4.5 (MIT), CountUp.js v2 (MIT), PerfectScrollbar (MIT), Bootstrap 5 (MIT).

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Forms · Staffinc CX Design System</title>
+  <link rel="icon" type="image/png" href="../assets/img/staffinc-icon.png">
+  <link rel="apple-touch-icon" href="../assets/img/staffinc-icon.png">
+  <link href="../assets/css/material-dashboard.css" rel="stylesheet">
+  <link href="../assets/css/nucleo-icons.css" rel="stylesheet">
+  <link href="../assets/css/staffinc-theme.css" rel="stylesheet">
+</head>
+
+<body data-staffinc-page="forms"
+  data-staffinc-breadcrumb='[{"label":"Staffinc CX","href":"dashboard.html"},{"label":"Design System"},{"label":"Forms"}]'>
+
+  <main class="main-content position-relative max-height-vh-100 h-100">
+    <div class="container-fluid py-3 px-3 px-md-4">
+
+      <div class="staffinc-page-head">
+        <h1>Forms</h1>
+        <p>Every input pattern used across Staffinc CX applications, with validation behaviour.</p>
+      </div>
+
+      <div class="row g-3">
+        <!-- ============ Registration form with validation ============ -->
+        <div class="col-xl-7">
+          <div class="card">
+            <div class="card-header">
+              <h6 class="card-title">Employee Registration</h6>
+              <span class="card-subtitle">Working validation demo — submit to see feedback</span>
+            </div>
+            <div class="card-body">
+              <form id="regForm" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label" for="fName">Full name <span class="required">*</span></label>
+                    <input type="text" class="form-control" id="fName" placeholder="e.g. Budi Woodi" required>
+                    <div class="invalid-feedback">Please enter the full name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="fEmail">Email <span class="required">*</span></label>
+                    <input type="email" class="form-control" id="fEmail" placeholder="name@staffinc.co.id" required>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="fDept">Department <span class="required">*</span></label>
+                    <select class="form-select" id="fDept" required>
+                      <option value="" selected disabled>Choose department…</option>
+                      <option>Deployment Management</option>
+                      <option>Workplace Workflow</option>
+                      <option>Merchant Mapping</option>
+                      <option>Employee Lifecycle</option>
+                      <option>CCTV Monitoring</option>
+                    </select>
+                    <div class="invalid-feedback">Please choose a department.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="fDate">Start date</label>
+                    <input type="date" class="form-control" id="fDate">
+                    <div class="form-text">Date picker — native control, themed.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label">Employment type <span class="required">*</span></label>
+                    <div class="d-flex flex-wrap gap-4">
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="fType" id="fType1" value="Full-time" checked>
+                        <label class="form-check-label" for="fType1">Full-time</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="fType" id="fType2" value="Part-time">
+                        <label class="form-check-label" for="fType2">Part-time</label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="fType" id="fType3" value="Contract">
+                        <label class="form-check-label" for="fType3">Contract</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="fSkills">Skills <span class="required">*</span></label>
+                    <select class="form-select" id="fSkills" multiple size="4" required>
+                      <option>Deployment &amp; Logistics</option>
+                      <option>Data Analysis</option>
+                      <option>Customer Success</option>
+                      <option>Quality Assurance</option>
+                      <option>Technical Support</option>
+                    </select>
+                    <div class="form-text">Multi select — hold Cmd/Ctrl to pick several.</div>
+                    <div class="invalid-feedback d-block" id="fSkillsErr" style="display:none !important;">Select at least one skill.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label" for="fFile">CV / Portfolio</label>
+                    <div class="file-drop" id="fFileDrop" tabindex="0" role="button" aria-label="Upload CV">
+                      <i class="material-icons-round" aria-hidden="true">cloud_upload</i>
+                      Drag &amp; drop or click to browse
+                      <div class="file-name" id="fFileName"></div>
+                      <input type="file" id="fFile" accept=".pdf,.doc,.docx" hidden>
+                    </div>
+                    <div class="form-text">PDF or DOCX, max 5 MB.</div>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label" for="fSearch">Work location search</label>
+                    <div class="search-input">
+                      <i class="material-icons-round search-icon" aria-hidden="true">search</i>
+                      <input type="search" class="form-control" id="fSearch" placeholder="Search site or city…">
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" id="fTerms" required>
+                      <label class="form-check-label" for="fTerms">
+                        I agree to the <a href="javascript:;">terms of service</a> and data policy <span class="required">*</span>
+                      </label>
+                      <div class="invalid-feedback">You must agree to continue.</div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="fNotify" checked>
+                      <label class="form-check-label" for="fNotify">Notify me about onboarding tasks</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="alert alert-success mt-4 mb-0 d-none" id="regSuccess" role="alert">
+                  <span class="text-sm fw-semibold">Registration submitted.</span> The record would be sent to the Employee Lifecycle app.
+                </div>
+
+                <div class="d-flex gap-2 mt-4">
+                  <button type="submit" class="btn btn-primary">Submit registration</button>
+                  <button type="reset" class="btn btn-secondary" id="regReset">Clear form</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ Input reference ============ -->
+        <div class="col-xl-5">
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="card-title">Input reference</h6>
+              <span class="card-subtitle">All states side by side</span>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <label class="form-label">Default</label>
+                <input type="text" class="form-control" placeholder="Regular input">
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Success state</label>
+                <input type="text" class="form-control is-valid" value="Valid value">
+                <div class="valid-feedback">Looks good.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Error state</label>
+                <input type="text" class="form-control is-invalid" value="bad@">
+                <div class="invalid-feedback">Enter a valid format.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Disabled</label>
+                <input type="text" class="form-control" value="Read only content" disabled>
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="refTextarea">Textarea</label>
+                <textarea class="form-control" id="refTextarea" rows="3" placeholder="Notes, description…"></textarea>
+                <div class="d-flex justify-content-between">
+                  <span class="form-text">Helper text below input.</span>
+                  <span class="form-text"><span id="taCount">0</span>/200</span>
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Input group</label>
+                <div class="input-group">
+                  <span class="input-group-text" style="border-color:var(--staffinc-border);color:var(--staffinc-grey-text);font-size:.8125rem;">.co.id</span>
+                  <input type="text" class="form-control" placeholder="domain">
+                </div>
+              </div>
+              <div>
+                <label class="form-label">Select size</label>
+                <select class="form-select form-select-sm">
+                  <option>Small select</option>
+                  <option>Option B</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h6 class="card-title">Horizontal &amp; inline forms</h6>
+              <span class="card-subtitle">Layout patterns for filters and settings</span>
+            </div>
+            <div class="card-body">
+              <form class="row g-2 align-items-center mb-3" onsubmit="return false;">
+                <label class="col-sm-3 col-form-label" style="font-size:.8125rem;" for="hFilter">Site</label>
+                <div class="col-sm-9">
+                  <select class="form-select form-select-sm" id="hFilter">
+                    <option>All sites</option>
+                    <option>Akulaku — DTK</option>
+                    <option>Lion Parcel</option>
+                  </select>
+                </div>
+              </form>
+              <form class="d-flex gap-2" onsubmit="return false;">
+                <input type="search" class="form-control form-control-sm" placeholder="Quick filter…" style="max-width:12rem;">
+                <button class="btn btn-primary btn-sm" type="submit">Apply</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="../assets/js/core/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/staffinc-layout.js"></script>
+  <script src="../assets/js/material-dashboard.js"></script>
+
+  <script>
+    /* ----- Registration form validation ----- */
+    var regForm = document.getElementById('regForm');
+    var fName = document.getElementById('fName');
+    var fEmail = document.getElementById('fEmail');
+    var fDept = document.getElementById('fDept');
+    var fSkills = document.getElementById('fSkills');
+    var fSkillsErr = document.getElementById('fSkillsErr');
+    var fTerms = document.getElementById('fTerms');
+    var regSuccess = document.getElementById('regSuccess');
+
+    function validateEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    function checkField(input, ok) {
+      input.classList.toggle('is-invalid', !ok);
+      input.classList.toggle('is-valid', ok);
+      return ok;
+    }
+
+    regForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true;
+      ok = checkField(fName, fName.value.trim().length > 1) && ok;
+      ok = checkField(fEmail, validateEmail(fEmail.value.trim())) && ok;
+      ok = checkField(fDept, fDept.value !== '') && ok;
+
+      var skillsOk = Array.prototype.some.call(fSkills.options, function (o) { return o.selected; });
+      fSkillsErr.style.setProperty('display', skillsOk ? 'none' : 'block', 'important');
+      fSkills.classList.toggle('is-invalid', !skillsOk);
+      ok = skillsOk && ok;
+
+      checkField(fTerms, fTerms.checked);
+      ok = fTerms.checked && ok;
+
+      if (ok) {
+        regSuccess.classList.remove('d-none');
+        StaffincUI.showToast({ title: 'Submitted', message: 'Employee registration saved.', type: 'success' });
+        regSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        regSuccess.classList.add('d-none');
+        StaffincUI.showToast({ title: 'Check the form', message: 'Some required fields are missing.', type: 'warning' });
+      }
+    });
+
+    document.getElementById('regReset').addEventListener('click', function () {
+      [fName, fEmail, fDept, fTerms].forEach(function (i) {
+        i.classList.remove('is-valid', 'is-invalid');
+      });
+      fSkills.classList.remove('is-invalid');
+      fSkillsErr.style.setProperty('display', 'none', 'important');
+      regSuccess.classList.add('d-none');
+      document.getElementById('fFileName').textContent = '';
+    });
+
+    /* ----- File upload demo ----- */
+    var fileDrop = document.getElementById('fFileDrop');
+    var fileInput = document.getElementById('fFile');
+    var fileName = document.getElementById('fFileName');
+
+    fileDrop.addEventListener('click', function () { fileInput.click(); });
+    fileDrop.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+    });
+    ['dragenter', 'dragover'].forEach(function (ev) {
+      fileDrop.addEventListener(ev, function (e) { e.preventDefault(); fileDrop.classList.add('dragover'); });
+    });
+    ['dragleave', 'drop'].forEach(function (ev) {
+      fileDrop.addEventListener(ev, function (e) { e.preventDefault(); fileDrop.classList.remove('dragover'); });
+    });
+    fileDrop.addEventListener('drop', function (e) {
+      if (e.dataTransfer.files.length) {
+        fileInput.files = e.dataTransfer.files;
+        showFileName(fileInput.files[0]);
+      }
+    });
+    fileInput.addEventListener('change', function () {
+      if (fileInput.files.length) showFileName(fileInput.files[0]);
+    });
+    function showFileName(f) {
+      fileName.textContent = f.name + ' (' + Math.max(1, Math.round(f.size / 1024)) + ' KB)';
+    }
+
+    /* ----- Textarea counter ----- */
+    var ta = document.getElementById('refTextarea');
+    ta.addEventListener('input', function () {
+      if (ta.value.length > 200) ta.value = ta.value.slice(0, 200);
+      document.getElementById('taCount').textContent = ta.value.length;
+    });
+  </script>
+</body>
+
+</html>

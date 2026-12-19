@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Sign in · Staffinc CX Design System</title>
+  <link rel="icon" type="image/png" href="../assets/img/staffinc-icon.png">
+  <link rel="apple-touch-icon" href="../assets/img/staffinc-icon.png">
+  <link href="../assets/css/material-dashboard.css" rel="stylesheet">
+  <link href="../assets/css/nucleo-icons.css" rel="stylesheet">
+  <link href="../assets/css/staffinc-theme.css" rel="stylesheet">
+</head>
+
+<body data-staffinc-layout="auth">
+
+  <div class="login-page">
+    <div class="login-card">
+      <img class="login-logo" src="../assets/img/staffinc-cx.png" alt="Staffinc CX"
+        onerror="this.onerror=null;this.src='../assets/img/staffinc-cx.webp';">
+
+      <h1 class="login-title">Welcome back</h1>
+      <p class="login-subtitle">Sign in to your Staffinc CX workspace</p>
+
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="lEmail">Email <span class="required">*</span></label>
+          <input type="email" class="form-control" id="lEmail" placeholder="name@staffinc.co.id" required autocomplete="email">
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="lPassword">Password <span class="required">*</span></label>
+          <div class="input-group">
+            <input type="password" class="form-control" id="lPassword" placeholder="••••••••" required autocomplete="current-password">
+            <button class="btn btn-soft-grey" type="button" id="lTogglePw" aria-label="Show password"
+              onclick="togglePassword()"><i class="material-icons-round" style="font-size:1.125rem" aria-hidden="true">visibility</i></button>
+          </div>
+          <div class="invalid-feedback">Password is required.</div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="lRemember">
+            <label class="form-check-label" for="lRemember" style="font-size:.8125rem;">Remember me</label>
+          </div>
+          <a href="forgot-password.html" class="text-decoration-none" style="font-size:.8125rem;">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary w-100" id="lSubmit">Sign in</button>
+      </form>
+
+      <p class="login-footnote">
+        Demo credentials: <strong>admin@staffinc.co.id</strong> / <strong>demo123</strong><br>
+        <a href="dashboard.html" class="text-decoration-none">Skip to dashboard →</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="../assets/js/core/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/staffinc-layout.js"></script>
+
+  <script>
+    function togglePassword() {
+      var pw = document.getElementById('lPassword');
+      var btn = document.getElementById('lTogglePw');
+      var show = pw.type === 'password';
+      pw.type = show ? 'text' : 'password';
+      btn.querySelector('i').textContent = show ? 'visibility_off' : 'visibility';
+      btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('lEmail');
+      var pw = document.getElementById('lPassword');
+      var ok = true;
+      var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      email.classList.toggle('is-invalid', !emailOk);
+      email.classList.toggle('is-valid', emailOk);
+      ok = emailOk && ok;
+      var pwOk = pw.value.length > 0;
+      pw.classList.toggle('is-invalid', !pwOk);
+      ok = pwOk && ok;
+      if (!ok) return;
+
+      var btn = document.getElementById('lSubmit');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Signing in…';
+      setTimeout(function () { window.location.href = 'dashboard.html'; }, 900);
+    });
+  </script>
+</body>
+
+</html>

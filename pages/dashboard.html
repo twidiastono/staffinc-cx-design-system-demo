@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Dashboard · Staffinc CX Design System</title>
+  <link rel="icon" type="image/png" href="../assets/img/staffinc-icon.png">
+  <link rel="apple-touch-icon" href="../assets/img/staffinc-icon.png">
+  <!-- Core template CSS (do not modify) -->
+  <link href="../assets/css/material-dashboard.css" rel="stylesheet">
+  <link href="../assets/css/nucleo-icons.css" rel="stylesheet">
+  <!-- Staffinc CX theme layer (loaded last, wins over core) -->
+  <link href="../assets/css/staffinc-theme.css" rel="stylesheet">
+</head>
+
+<body data-staffinc-page="dashboard"
+  data-staffinc-breadcrumb='[{"label":"Staffinc CX","href":"dashboard.html"},{"label":"Dashboard"}]'>
+
+  <main class="main-content position-relative max-height-vh-100 h-100">
+    <div class="container-fluid py-3 px-3 px-md-4">
+
+      <!-- Page heading -->
+      <div class="staffinc-page-head">
+        <h1>Dashboard</h1>
+        <p>Operational overview of Staffinc CX applications. Demo data.</p>
+      </div>
+
+      <!-- KPI cards -->
+      <div class="row g-3">
+        <div class="col-6 col-xl-3">
+          <div class="card kpi-card h-100">
+            <div class="kpi-body">
+              <span class="icon-chip icon-chip-primary"><i class="material-icons-round" aria-hidden="true">deploy_code</i></span>
+              <div>
+                <div class="kpi-value" id="kpiDeployments">0</div>
+                <div class="kpi-label">Active Deployments</div>
+                <span class="kpi-delta kpi-delta-up"><i class="material-icons-round" aria-hidden="true">trending_up</i>+12.4%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="card kpi-card h-100">
+            <div class="kpi-body">
+              <span class="icon-chip icon-chip-info"><i class="material-icons-round" aria-hidden="true">pending</i></span>
+              <div>
+                <div class="kpi-value" id="kpiTasks">0</div>
+                <div class="kpi-label">Tasks In Progress</div>
+                <span class="kpi-delta kpi-delta-down"><i class="material-icons-round" aria-hidden="true">trending_down</i>-3.1%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="card kpi-card h-100">
+            <div class="kpi-body">
+              <span class="icon-chip icon-chip-success"><i class="material-icons-round" aria-hidden="true">check_circle</i></span>
+              <div>
+                <div class="kpi-value" id="kpiCompleted">0</div>
+                <div class="kpi-label">Completed This Month</div>
+                <span class="kpi-delta kpi-delta-up"><i class="material-icons-round" aria-hidden="true">trending_up</i>+8.7%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-xl-3">
+          <div class="card kpi-card h-100">
+            <div class="kpi-body">
+              <span class="icon-chip icon-chip-warning"><i class="material-icons-round" aria-hidden="true">speed</i></span>
+              <div>
+                <div class="kpi-value"><span id="kpiSla">0</span>%</div>
+                <div class="kpi-label">SLA Compliance</div>
+                <span class="kpi-delta kpi-delta-up"><i class="material-icons-round" aria-hidden="true">trending_up</i>+1.2%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="row g-3 mt-1">
+        <div class="col-lg-8">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <div>
+                <h6 class="card-title">Deployment Performance</h6>
+                <span class="card-subtitle">Completed vs target, last 6 months</span>
+              </div>
+              <span class="badge badge-soft-primary">Monthly</span>
+            </div>
+            <div class="card-body">
+              <div style="height: 320px;">
+                <canvas id="perfChart" aria-label="Deployment performance chart" role="img"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h6 class="card-title">Task Distribution</h6>
+              <span class="card-subtitle">By application area</span>
+            </div>
+            <div class="card-body d-flex flex-column">
+              <div style="height: 220px;">
+                <canvas id="distChart" aria-label="Task distribution chart" role="img"></canvas>
+              </div>
+              <ul class="list-unstyled mt-3 mb-0" id="distLegend">
+                <li class="d-flex align-items-center gap-2 py-1" style="font-size:.8125rem;">
+                  <span style="width:.625rem;height:.625rem;border-radius:50%;background:#FCB900;display:inline-block;"></span>
+                  Workplace Workflow <span class="ms-auto fw-semibold">42%</span>
+                </li>
+                <li class="d-flex align-items-center gap-2 py-1" style="font-size:.8125rem;">
+                  <span style="width:.625rem;height:.625rem;border-radius:50%;background:#68717D;display:inline-block;"></span>
+                  Merchant Mapping <span class="ms-auto fw-semibold">26%</span>
+                </li>
+                <li class="d-flex align-items-center gap-2 py-1" style="font-size:.8125rem;">
+                  <span style="width:.625rem;height:.625rem;border-radius:50%;background:#212121;display:inline-block;"></span>
+                  Employee Lifecycle <span class="ms-auto fw-semibold">19%</span>
+                </li>
+                <li class="d-flex align-items-center gap-2 py-1" style="font-size:.8125rem;">
+                  <span style="width:.625rem;height:.625rem;border-radius:50%;background:#E5E7EB;display:inline-block;"></span>
+                  Others <span class="ms-auto fw-semibold">13%</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activity, summary, quick actions -->
+      <div class="row g-3 mt-1">
+        <div class="col-xl-4">
+          <div class="card h-100">
+            <div class="card-header">
+              <h6 class="card-title">Activity Timeline</h6>
+            </div>
+            <div class="card-body">
+              <div class="timeline timeline-one-side">
+                <div class="timeline-block mb-3">
+                  <span class="timeline-step step-success"><i class="material-icons-round" aria-hidden="true">check</i></span>
+                  <div class="timeline-content">
+                    <h6 class="mb-0">Batch B-2412 deployed to Akulaku</h6>
+                    <p class="text-xs mt-1 mb-0">12 minutes ago</p>
+                  </div>
+                </div>
+                <div class="timeline-block mb-3">
+                  <span class="timeline-step step-info"><i class="material-icons-round" aria-hidden="true">upload</i></span>
+                  <div class="timeline-content">
+                    <h6 class="mb-0">New employee data imported</h6>
+                    <p class="text-xs mt-1 mb-0">1 hour ago</p>
+                  </div>
+                </div>
+                <div class="timeline-block mb-3">
+                  <span class="timeline-step"><i class="material-icons-round" aria-hidden="true">assignment</i></span>
+                  <div class="timeline-content">
+                    <h6 class="mb-0">3 onboarding tasks assigned</h6>
+                    <p class="text-xs mt-1 mb-0">3 hours ago</p>
+                  </div>
+                </div>
+                <div class="timeline-block mb-3">
+                  <span class="timeline-step step-danger"><i class="material-icons-round" aria-hidden="true">warning</i></span>
+                  <div class="timeline-content">
+                    <h6 class="mb-0">SLA breach resolved — Lion Parcel</h6>
+                    <p class="text-xs mt-1 mb-0">Yesterday</p>
+                  </div>
+                </div>
+                <div class="timeline-block mb-0">
+                  <span class="timeline-step step-grey"><i class="material-icons-round" aria-hidden="true">build</i></span>
+                  <div class="timeline-content">
+                    <h6 class="mb-0">Maintenance window completed</h6>
+                    <p class="text-xs mt-1 mb-0">2 days ago</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h6 class="card-title">Recent Activities</h6>
+              <a href="tables.html" class="text-decoration-none" style="font-size:.75rem;">View all</a>
+            </div>
+            <ul class="list-group list-group-flush">
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <span class="avatar avatar-sm staffinc-avatar-initials">BW</span>
+                <span class="d-flex flex-column flex-grow-1 min-width-0">
+                  <span class="text-sm cell-primary">Budi W. updated deployment route</span>
+                  <span class="text-xs text-secondary">Merchant Mapping · 25 min ago</span>
+                </span>
+                <span class="badge badge-sm badge-soft-info">Update</span>
+              </li>
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <span class="avatar avatar-sm staffinc-avatar-initials">SR</span>
+                <span class="d-flex flex-column flex-grow-1 min-width-0">
+                  <span class="text-sm cell-primary">Sari R. completed onboarding batch</span>
+                  <span class="text-xs text-secondary">Workplace Workflow · 1 hr ago</span>
+                </span>
+                <span class="badge badge-sm badge-soft-success">Done</span>
+              </li>
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <span class="avatar avatar-sm staffinc-avatar-initials">DP</span>
+                <span class="d-flex flex-column flex-grow-1 min-width-0">
+                  <span class="text-sm cell-primary">Dewi P. flagged missing CCTV data</span>
+                  <span class="text-xs text-secondary">CCTV Monitoring · 2 hrs ago</span>
+                </span>
+                <span class="badge badge-sm badge-soft-warning">Review</span>
+              </li>
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <span class="avatar avatar-sm staffinc-avatar-initials">AH</span>
+                <span class="d-flex flex-column flex-grow-1 min-width-0">
+                  <span class="text-sm cell-primary">Andi H. exported WBR report</span>
+                  <span class="text-xs text-secondary">Deployment Mgmt · 5 hrs ago</span>
+                </span>
+                <span class="badge badge-sm badge-soft-secondary">Export</span>
+              </li>
+              <li class="list-group-item d-flex align-items-center gap-2">
+                <span class="avatar avatar-sm staffinc-avatar-initials">LN</span>
+                <span class="d-flex flex-column flex-grow-1 min-width-0">
+                  <span class="text-sm cell-primary">Lina N. joined Employee Lifecycle</span>
+                  <span class="text-xs text-secondary">HR · Yesterday</span>
+                </span>
+                <span class="badge badge-sm badge-soft-primary">New</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-xl-4">
+          <div class="card mb-3">
+            <div class="card-header">
+              <h6 class="card-title">Team Summary</h6>
+              <span class="card-subtitle">Capacity utilisation, current period</span>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between mb-1" style="font-size:.8125rem;">
+                <span class="text-secondary">Deployment Management</span>
+                <span class="fw-semibold">78%</span>
+              </div>
+              <div class="progress mb-3"><div class="progress-bar" style="width:78%"></div></div>
+              <div class="d-flex justify-content-between mb-1" style="font-size:.8125rem;">
+                <span class="text-secondary">Onboarding Queue</span>
+                <span class="fw-semibold">64%</span>
+              </div>
+              <div class="progress mb-3"><div class="progress-bar bg-gradient-info" style="width:64%"></div></div>
+              <div class="d-flex justify-content-between mb-1" style="font-size:.8125rem;">
+                <span class="text-secondary">Maintenance Backlog</span>
+                <span class="fw-semibold">41%</span>
+              </div>
+              <div class="progress"><div class="progress-bar bg-gradient-success" style="width:41%"></div></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h6 class="card-title">Quick Actions</h6>
+            </div>
+            <div class="card-body d-grid gap-2">
+              <button class="btn btn-primary" onclick="StaffincUI.showToast({title:'New deployment',message:'Deployment wizard would open here.',type:'info'})">
+                <i class="material-icons-round align-text-bottom me-1" style="font-size:1.125rem">add</i>New Deployment
+              </button>
+              <button class="btn btn-secondary" onclick="StaffincUI.showToast({title:'Import',message:'Employee data import would open here.',type:'info'})">
+                <i class="material-icons-round align-text-bottom me-1" style="font-size:1.125rem">upload_file</i>Import Employees
+              </button>
+              <a class="btn btn-soft-grey" href="tables.html">
+                <i class="material-icons-round align-text-bottom me-1" style="font-size:1.125rem">table_chart</i>Browse Data Tables
+              </a>
+              <a class="btn btn-soft-grey" href="notifications.html">
+                <i class="material-icons-round align-text-bottom me-1" style="font-size:1.125rem">notifications</i>View Notifications
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Core scripts (order matters) -->
+  <script src="../assets/js/core/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/staffinc-layout.js"></script>
+  <script src="../assets/js/material-dashboard.js"></script>
+  <!-- Dashboard plugins -->
+  <script src="../assets/js/plugins/chartjs.min.js"></script>
+  <script src="../assets/js/plugins/countup.min.js"></script>
+
+  <script>
+    /* KPI count-up animation */
+    function animateCount(id, endVal, options) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var cu = new CountUp(el, endVal, Object.assign({ duration: 1.6 }, options || {}));
+      if (!cu.error) cu.start();
+    }
+    animateCount('kpiDeployments', 128);
+    animateCount('kpiTasks', 342);
+    animateCount('kpiCompleted', 1284);
+    animateCount('kpiSla', 96.2, { decimalPlaces: 1 });
+
+    /* Charts — Staffinc palette */
+    Chart.defaults.font.family = "'Roboto', sans-serif";
+    Chart.defaults.font.size = 11;
+    Chart.defaults.color = '#68717D';
+    Chart.defaults.borderColor = '#E5E7EB';
+
+    var perfCtx = document.getElementById('perfChart');
+    if (perfCtx) {
+      new Chart(perfCtx, {
+        type: 'line',
+        data: {
+          labels: ['Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+          datasets: [
+            {
+              label: 'Completed',
+              data: [86, 104, 98, 121, 133, 128],
+              borderColor: '#FCB900',
+              backgroundColor: 'rgba(252, 185, 0, 0.12)',
+              fill: true,
+              tension: 0.35,
+              borderWidth: 2,
+              pointRadius: 3,
+              pointBackgroundColor: '#FCB900',
+              pointBorderColor: '#fff',
+              pointBorderWidth: 1.5
+            },
+            {
+              label: 'Target',
+              data: [100, 100, 110, 110, 120, 120],
+              borderColor: '#8A929D',
+              borderDash: [6, 4],
+              borderWidth: 1.5,
+              pointRadius: 0,
+              fill: false,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', align: 'end',
+              labels: { usePointStyle: true, pointStyle: 'circle', boxWidth: 6, boxHeight: 6 } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#F0F1F2' }, border: { display: false } },
+            x: { grid: { display: false }, border: { display: false } }
+          }
+        }
+      });
+    }
+
+    var distCtx = document.getElementById('distChart');
+    if (distCtx) {
+      new Chart(distCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Workplace Workflow', 'Merchant Mapping', 'Employee Lifecycle', 'Others'],
+          datasets: [{
+            data: [42, 26, 19, 13],
+            backgroundColor: ['#FCB900', '#68717D', '#212121', '#E5E7EB'],
+            borderColor: '#FFFFFF',
+            borderWidth: 2,
+            hoverOffset: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+  </script>
+</body>
+
+</html>
