@@ -1,6 +1,7 @@
-# QA / Verification Report — Staffinc CX Design System v1.2
+# QA / Verification Report — Staffinc CX Design System v1.3
 
 - **Tanggal:** 19 Desember 2026
+- **Versi:** v1.3 (re-verifikasi di atas baseline v1.2 — bagian bawah laporan ini)
 - **Lingkup:** 10 halaman demo + index, desktop 1440×900 & mobile 390×844
 - **Metode:** Playwright (chromium) headless — capture console error, page error, failed
   request, HTTP ≥400 per halaman; screenshot 16 file; pixel sampling (PIL) untuk verifikasi
@@ -10,7 +11,7 @@
   fallback 8091 tersedia via `npm run serve:8091`).
 - **Catatan alat:** inspeksi visual langsung (view image) tidak tersedia di sesi ini, sehingga
   verifikasi visual dilakukan via screenshot tersimpan + sampling piksel + computed style.
-  Seluruh 16 screenshot disimpan di `screenshots/` untuk review manual.
+  Seluruh screenshot disimpan di `screenshots/` untuk review manual.
 
 ## Hasil ringkas
 
@@ -23,6 +24,64 @@
 
 Probe fungsional: **12/12 passed** (tables 7, nav 2, feedback 2, auth 1) + probe forms
 (5 field invalid + 5 pesan error saat submit kosong; dropzone, multi-select, counter ada).
+
+---
+
+## Re-verification v1.3 (19 Desember 2026)
+
+### Perbaikan yang diverifikasi
+
+| Item | Sebelum (v1.2) | Sesudah (v1.3) | Bukti |
+|---|---|---|---|
+| Sidebar menu text | `rgb(255,255,255)` putih (tak terbaca) | `rgb(33,33,33)` = **#212121** | computed style probe |
+| Sidebar inactive icon | #8A929D | #8A929D ✓ | computed style |
+| Sidebar active | bg `rgba(199,199,199,.2)`, text putih | bg **#FEF4D6**, text #212121, ikon #B8860B | computed style + 865 px soft-yellow terdeteksi |
+| Sidebar hover | `rgba(199,199,199,.2)` | **#F4F5F6** | hover probe `rgb(244,245,246)` |
+| Section label | #8A929D | **#68717D** | computed style |
+| Main background | Ivory `rgb(255,255,240)` (11.595 px) | **Pale Grey `rgb(244,245,246)`** (11.598 px; ivory 0 px) | pixel sampling before/after |
+| Sidebar dark pixels (teks) | 16 px (hampir semua putih) | **149 px** (teks gelap terbaca) | pixel sampling |
+| Ukuran font menu | 0.75rem (dicuri core MD2) | 0.875rem sesuai theme | computed style |
+
+**Root cause:** `material-dashboard.css` baris 24912 —
+`.navbar-vertical .navbar-nav .nav-link { color:#fff; font-size:.75rem }` specificity
+(0,3,0) mengalahkan selector theme lama `.staffinc-sidenav .nav-link` (0,2,0). MD2
+mengasumsikan sidenav berwarna. Fix: theme menaikkan specificity menjadi
+`.staffinc-sidenav.navbar-vertical .navbar-nav .nav-link` (0,4,0) + varian hover/active,
+tanpa global override. File yang diperbaiki: **`assets/css/staffinc-theme.css`**.
+
+### A. Visual QA v1.3 — PASS
+- Sidebar text terbaca (#212121); ikon tidak hilang; active punya distinct visual (#FEF4D6 + bold).
+- Main background #F4F5F6 terverifikasi piksel; ivory 0 px di area konten (hanya accent:
+  login footnote panel, radial dekorasi login).
+- White tetap warna surfaces (39.706 px putih — card/sidebar/navbar).
+- Yellow #FCB900 tetap (token + presence piksel).
+- Typography dark text dipertahankan; tidak ada komponen kehilangan kontras.
+
+### B. Functional QA v1.3 — PASS
+- 11 halaman (termasuk index hub baru) dibuka: **zero** console error / pageerror /
+  requestfailed / HTTP≥400.
+- Probe fungsional diulang: **12/12 passed** (search, filter, sort, pagination, bulk,
+  dropdown aksi, nav, breadcrumb, toast, modal, login validation).
+- Chart tampil (dashboard), form validation berfungsi (5 invalid + 5 error saat kosong).
+- Overflow check: 0 card overflow, 0 nav text truncation.
+
+### C. Responsive QA v1.3 — PASS
+| Viewport | Hasil |
+|---|---|
+| Desktop 1440×900 | OK — semua halaman bersih |
+| Laptop 1366×768 | OK — sidenav pinned, konten tidak tertutup (`v13-r-laptop-dashboard.png`) |
+| Tablet 768×1024 | OK — sidenav off-canvas (tidak menutupi konten), tabel accessible via `.table-responsive` (`v13-r-tablet-dashboard.png`, `v13-r-tablet-tables.png`) |
+| Mobile 390×844 | OK — hamburger + off-canvas sidebar berfungsi (`v13-r-mobile-dashboard.png`, `v13-r-mobile-sidebar.png`) |
+
+### D. Deployment QA — PASS
+- **URL online:** <https://twidiastono.github.io/staffinc-cx-design-system-demo/> (GitHub
+  Pages, repo `twidiastono/staffinc-cx-design-system-demo`, branch `main`).
+- Sweep 11 halaman via URL online: **ALL CLEAN** (zero error, zero broken asset).
+- Tidak ada dependency localhost (grep `localhost`/`127.0.0.1` di pages/index/layout: nol).
+- Cloudflare Pages (preferensi #1) belum bisa: butuh `CLOUDFLARE_API_TOKEN` / `wrangler login`
+  milik pemilik akun — instruksi disiapkan di README §1b.
+- Screenshot before/after: `screenshots/01–16*.png` (sebelum, v1.2) vs
+  `screenshots/v13-*.png` (sesudah, 20 file termasuk responsive set).
 
 ---
 
@@ -88,4 +147,5 @@ Probe fungsional: **12/12 passed** (tables 7, nav 2, feedback 2, auth 1) + probe
 - 5 file Roboto weight di source identik (variable font) → didedup jadi satu `roboto-latin.woff2`.
 - Halaman 404 memakai full app layout (bukan auth) — sesuai spec "Error 404" sebagai demo page.
 
-**Kesimpulan: 22/22 acceptance criteria PASS pada pemeriksaan 19 Desember 2026.**
+**Kesimpulan: 22/22 acceptance criteria PASS (baseline v1.2) + seluruh item re-verifikasi
+v1.3 PASS (visual, functional, responsive 4 viewport, deployment online) pada 19 Desember 2026.**

@@ -1,4 +1,4 @@
-# Staffinc CX Design System — Bootstrap Template v1.2
+# Staffinc CX Design System — Bootstrap Template v1.3
 
 Reusable UI Design System untuk seluruh aplikasi internal **Staffinc CX**, dibangun di atas
 [Material Dashboard 2 Free (Creative Tim, MIT)](https://www.creative-tim.com/product/material-dashboard)
@@ -9,9 +9,10 @@ dengan branding resmi Staffinc CX.
 > (Workplace Workflow, Merchant Mapping, Employee Lifecycle, Deployment Management, CCTV
 > Monitoring, dsb.) cukup mengambil template ini dan mengembangkan fitur bisnis di atasnya.
 
-- **Versi:** 1.2.0
+- **Versi:** 1.3.0
 - **Stack:** HTML + Bootstrap 5 + CSS + vanilla JS (tanpa build step, tanpa dependency)
 - **License:** MIT (source template Creative Tim) + branding Staffinc CX
+- **Online demo:** <https://twidiastono.github.io/staffinc-cx-design-system-demo/> (GitHub Pages)
 
 ---
 
@@ -31,12 +32,46 @@ npm start            # sama dengan python3 -m http.server 8090
 npm run serve:8091   # fallback ke 8091
 ```
 
-Lalu buka: **http://localhost:8090** — `index.html` otomatis redirect ke
-`pages/dashboard.html`.
+Lalu buka: **http://localhost:8090** — `index.html` adalah **demo navigation hub** dengan
+kartu tautan ke semua halaman demo (Dashboard, Components, Forms, Tables, Notifications,
+Login, Profile, 404).
 
 > Kebijakan port: **8090** adalah target utama (8080 dipakai project lain). Jika 8090
 > sedang digunakan, jalankan di **8091** tanpa menghentikan proses yang berjalan.
 > Port yang dipakai selalu dilaporkan saat menjalankan server.
+
+---
+
+## 1b. Online Demo (GitHub Pages)
+
+Demo publik dapat dicoba lewat browser tanpa menjalankan server lokal:
+
+| Item | Nilai |
+|---|---|
+| URL | <https://twidiastono.github.io/staffinc-cx-design-system-demo/> |
+| Hosting | GitHub Pages (free tier, static) |
+| Repository | `github.com/twidiastono/staffinc-cx-design-system-demo` (public) |
+| Branch / path | `main`, root `/` (legacy Pages build) |
+
+**Cara memperbarui demo:**
+
+```bash
+cd staffinc-cx-design-system
+git add -A && git commit -m "update: <deskripsi>"
+git push origin main
+# GitHub Pages build ulang otomatis (~30-60 detik), lalu cek URL di atas
+```
+
+**Alternatif Cloudflare Pages (preferensi #1, butuh autentikasi pemilik akun):**
+
+```bash
+npx wrangler login                                        # sekali, via browser
+npx wrangler pages project create staffinc-cx-design-system-demo
+npx wrangler pages deploy . --project-name=staffinc-cx-design-system-demo
+```
+
+Tanpa `CLOUDFLARE_API_TOKEN` / `wrangler login`, Cloudflare Pages belum bisa dipakai —
+itu sebabnya demo dipublikasikan via GitHub Pages (preferensi #2).
 
 ---
 
@@ -91,7 +126,7 @@ staffinc-cx-design-system/
 │       └── nucleo*                     # Nucleo icon fonts (source)
 │
 ├── pages/                              # 10 halaman demo (lihat tabel di atas)
-├── index.html                          # Redirect splash → pages/dashboard.html
+├── index.html                          # ★ Demo navigation hub → tautan 8 halaman demo
 ├── screenshots/                        # 16 screenshot hasil QA (desktop + mobile)
 ├── QA-REPORT.md                        # Laporan 22 acceptance criteria
 ├── DESIGN-SYSTEM.md                    # ★ Dokumentasi design system lengkap

@@ -1,4 +1,4 @@
-# DESIGN-SYSTEM.md — Staffinc CX Design System v1.2
+# DESIGN-SYSTEM.md — Staffinc CX Design System v1.3
 
 Dokumen ini adalah standar desain resmi untuk seluruh aplikasi internal Staffinc CX.
 Ditulis agar developer baru dapat menggunakan template **tanpa harus bertanya kembali**.
@@ -36,7 +36,8 @@ Karakter desain:
 
 - **Modern corporate dashboard** — enterprise, bukan marketing page.
 - **Clean & minimalis** — usability di atas dekorasi; shadow minimal, gradient hampir nol.
-- **White & Ivory sebagai permukaan** — yellow hanya sebagai **accent**, bukan warna halaman.
+- **White sebagai permukaan utama** — card, sidebar, navbar; **Pale Grey (#F4F5F6) sebagai
+  background aplikasi**; **Ivory hanya accent**; yellow hanya sebagai **accent**, bukan warna halaman.
 - **Soft grey sebagai netral** — ikon, secondary text, elemen non-aktif.
 - **Dark text untuk keterbacaan** — hitam/abu gelap boleh dan disukai untuk heading & body.
 
@@ -61,13 +62,15 @@ Deployment Management · CCTV Monitoring · aplikasi internal lainnya.
 | Token | HEX | Penggunaan |
 |---|---|---|
 | `--staffinc-primary` | `#FCB900` | Primary button, active menu, highlight, chart utama |
+| `--staffinc-background` | `#F4F5F6` | **Main application background (Pale Grey)** — v1.3 |
+| `--staffinc-surface` | `#FFFFFF` | Card, sidebar, navbar (sama dengan `--staffinc-white`) |
 | `--staffinc-white` | `#FFFFFF` | Card, navbar, sidebar |
-| `--staffinc-ivory` | `#FFFFF0` | Background utama |
+| `--staffinc-ivory` | `#FFFFF0` | **Accent only** — highlight panel, badge, soft info (bukan background utama) |
 | `--staffinc-grey` | `#8A929D` | Neutral elements (ikon non-aktif, dashed line) |
-| `--staffinc-grey-text` | `#68717D` | Secondary text & icon |
-| `--staffinc-pale-grey` | `#F4F5F6` | Background sekunder, hover row |
+| `--staffinc-grey-text` | `#68717D` | Secondary text & icon, sidebar section label |
+| `--staffinc-pale-grey` | `#F4F5F6` | Background sekunder, hover row & hover menu |
 | `--staffinc-border` | `#E5E7EB` | Border & separator |
-| `--staffinc-text` | `#212121` | Heading & teks utama |
+| `--staffinc-text` | `#212121` | Heading, teks utama, **sidebar menu text** |
 | `--staffinc-text-secondary` | `#333333` | Teks pendukung |
 
 ### 2.2 Token turunan (derived — hasil keputusan desain, dipakai konsisten)
@@ -98,15 +101,22 @@ kecuali tombol aksi.
 | Elemen | Warna |
 |---|---|
 | Sidebar | White (border grey tipis) |
+| **Sidebar menu text** | **#212121** (v1.3 standard) |
+| **Sidebar inactive icon** | **#8A929D** |
+| **Sidebar active text / icon** | **#212121** / **#B8860B** |
+| **Sidebar hover background** | **#F4F5F6** |
+| **Sidebar active background** | **#FEF4D6** |
+| **Sidebar section label / divider** | **#68717D** / **#E5E7EB** |
 | Navbar | White |
-| Main background | Ivory |
+| **Main application background** | **Pale Grey `#F4F5F6`** (v1.3 — sebelumnya Ivory) |
 | Card | White |
 | Button primary | Yellow `#FCB900` + teks `#212121` |
 | Button secondary | White + border grey / Pale Grey |
 | Border | `#E5E7EB` |
 | Ikon | Soft Grey `#8A929D` (default) / `#B8860B` (aktif) |
-| Active navigation | `#FEF4D6` bg + `#B8860B` ikon + teks gelap bold |
+| Active navigation | Yellow accent (`#FEF4D6` bg) |
 | Disabled | Grey |
+| **Ivory `#FFFFF0`** | **Accent only** — highlight informasi, soft accent background, badge, small information panel |
 
 ---
 
@@ -159,6 +169,10 @@ Semua token terpusat di `assets/css/staffinc-theme.css` bagian `:root`.
   --staffinc-primary-soft: #FEF4D6;
   --staffinc-white: #FFFFFF;
   --staffinc-ivory: #FFFFF0;
+
+  /* v1.3 background & surface policy */
+  --staffinc-background: #F4F5F6;   /* Main application background */
+  --staffinc-surface: #FFFFFF;      /* Cards, sidebar, navbar */
   --staffinc-grey: #8A929D;
   --staffinc-grey-text: #68717D;
   --staffinc-pale-grey: #F4F5F6;
@@ -195,7 +209,7 @@ komponen Bootstrap/MD2 otomatis ikut branding:
 |---|---|
 | `--bs-primary` | `#FCB900` |
 | `--bs-secondary` | `#68717D` |
-| `--bs-body-bg` | `#FFFFF0` (ivory) |
+| `--bs-body-bg` | `#F4F5F6` (pale grey — v1.3) |
 | `--bs-body-color` | `#333333` |
 | `--bs-border-color` | `#E5E7EB` |
 | `--bs-link-color` | `#9A7B00` (emas gelap, kontras di atas putih) |
@@ -221,7 +235,7 @@ body.g-sidenav-show
 └── main.main-content
     ├── nav.navbar-main.staffinc-navbar → hamburger + breadcrumb + search + notifikasi + user dropdown
     ├── .container-fluid.py-3            → konten halaman
-    └── footer                           → © 2026 Staffinc CX — Design System v1.2.0
+    └── footer                           → © 2026 Staffinc CX — Design System v1.3.0
 ```
 
 - Konfigurasi: `NAV_GROUPS` (menu) dan `USER` (footer sidebar) di `staffinc-layout.js`.
@@ -235,6 +249,24 @@ body.g-sidenav-show
 - Link **aktif**: bg `--staffinc-primary-soft`, ikon `--staffinc-primary-deep`, font-weight 600.
 - Hover: bg `--staffinc-pale-grey`.
 - Footer sidebar: kartu user (avatar inisial kuning-soft + nama + role).
+
+**Sidebar typography standard (v1.3):**
+
+| State | Text | Icon | Background |
+|---|---|---|---|
+| Inactive | `#212121` (weight 500, 0.875rem) | `#8A929D` | transparent |
+| Hover | `#212121` | `#68717D` | `#F4F5F6` |
+| Active | `#212121` (weight 600) | `#B8860B` | `#FEF4D6` |
+| Section label | `#68717D` (uppercase, 0.6875rem) | — | — |
+| Divider | — | — | `#E5E7EB` |
+
+> **Root cause white-text (diperbaiki v1.3):** core MD2 memiliki
+> `.navbar-vertical .navbar-nav .nav-link { color:#fff; font-size:.75rem }` (specificity
+> 0,3,0) yang mengasumsikan sidenav berwarna. Di sidenav putih Staffinc, aturan itu
+> menang atas selector theme lama (0,2,0) → teks putih di atas putih. Solusi: theme
+> menaikkan specificity selector sidebar menjadi `.staffinc-sidenav.navbar-vertical
+> .navbar-nav .nav-link` (0,4,0+) tanpa global override. **Jangan turunkan specificity
+> selector sidebar ini di maintenance berikutnya.**
 
 ### 5.3 Navbar
 
@@ -486,7 +518,7 @@ Larangan ringkas: dark mode paksa, gradient besar, warna di luar palette tanpa t
 ## 15. Versioning & Maintenance
 
 - **Skema:** SemVer — `major.minor.patch` di `package.json` dan footer sidebar
-  ("Design System v1.2.0").
+  ("Design System v1.3.0").
 - **Aturan bump:**
   - patch = perbaikan bug/koreksi token;
   - minor = komponen/halaman baru (additif);
@@ -495,6 +527,7 @@ Larangan ringkas: dark mode paksa, gradient besar, warna di luar palette tanpa t
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 1.3.0 | 2026-12-19 | Fix sidebar text (root cause: MD2 `color:#fff` specificity); background utama Ivory → **Pale Grey #F4F5F6** (`--staffinc-background`/`--staffinc-surface`); Ivory jadi accent-only; sidebar typography standard; `index.html` → demo navigation hub; deploy online via GitHub Pages |
 | 1.2.0 | 2026-12-19 | Branding penuh Staffinc CX; shared layout inject; katalog Components; 10 halaman demo; lokalisasi font; hapus Chart.extension & bootstrap-notify (butuh jQuery / tak kompatibel Chart.js v4) |
 | 1.1.x | — | (baseline v1.1 tidak ditemukan — dibangun dari source original) |
 | 1.0.0 | — | Source: Material Dashboard 2 Free v3.0.0 (Creative Tim) |
@@ -511,7 +544,7 @@ Larangan ringkas: dark mode paksa, gradient besar, warna di luar palette tanpa t
 ## 16. Accessibility
 
 - `:focus-visible` outline kuning-soft di seluruh kontrol interaktif.
-- Kontras: teks utama `#212121`/`#333` di atas putih/ivory (AA+); secondary `#68717D`;
+- Kontras: teks utama `#212121`/`#333` di atas putih/pale-grey (AA+); secondary `#68717D`;
   teks tombol primary gelap di atas `#FCB900`.
 - `prefers-reduced-motion: reduce` → animasi CountUp/shimmer/transisi dimelemahkan.
 - Ikon dekoratif diberi `aria-hidden="true"`; label form selalu eksplisit.
