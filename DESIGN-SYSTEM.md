@@ -1,4 +1,4 @@
-# DESIGN-SYSTEM.md — Staffinc CX Design System v1.3
+# DESIGN-SYSTEM.md — Staffinc CX Design System v1.3.1
 
 Dokumen ini adalah standar desain resmi untuk seluruh aplikasi internal Staffinc CX.
 Ditulis agar developer baru dapat menggunakan template **tanpa harus bertanya kembali**.
@@ -77,9 +77,10 @@ Deployment Management · CCTV Monitoring · aplikasi internal lainnya.
 
 | Token | HEX | Fungsi |
 |---|---|---|
-| `--staffinc-primary-dark` | `#E0A500` | Hover/pressed state tombol primary |
-| `--staffinc-primary-deep` | `#B8860B` | Emas yang *readable* untuk teks/ikon di atas latar terang (mis. ikon menu aktif) |
-| `--staffinc-primary-soft` | `#FEF4D6` | Permukaan kuning lembut (active nav background, soft chip/badge) |
+| `--staffinc-primary-hover` | `#E0A500` | **Hover state tombol primary (v1.3.1 — nama kanonik)** |
+| `--staffinc-primary-dark` | `#E0A500` | Alias `primary-hover` (dipertahankan untuk kompatibilitas v1.2) |
+| `--staffinc-primary-deep` | `#B8860B` | Emas yang *readable* untuk teks/ikon di atas latar terang (mis. link/badge aksen) |
+| `--staffinc-primary-soft` | `#FEF4D6` | Permukaan kuning lembut (soft chip/badge, alert-primary, bulk action bar) |
 
 Aturan: `#FCB900` terlalu terang untuk dibaca sebagai teks di atas putih → pakai
 `--staffinc-primary-deep` untuk teks/ikon aksen; `#FCB900` untuk fill tombol & highlight.
@@ -103,19 +104,19 @@ kecuali tombol aksi.
 | Sidebar | White (border grey tipis) |
 | **Sidebar menu text** | **#212121** (v1.3 standard) |
 | **Sidebar inactive icon** | **#8A929D** |
-| **Sidebar active text / icon** | **#212121** / **#B8860B** |
+| **Sidebar active text / icon** | **#212121 / #212121** (v1.3.1 — sebelumnya `#212121`/`#B8860B`) |
 | **Sidebar hover background** | **#F4F5F6** |
-| **Sidebar active background** | **#FEF4D6** |
+| **Sidebar active background** | **#FCB900** (v1.3.1 — Staffinc Yellow identity; sebelumnya `#FEF4D6`) |
 | **Sidebar section label / divider** | **#68717D** / **#E5E7EB** |
 | Navbar | White |
 | **Main application background** | **Pale Grey `#F4F5F6`** (v1.3 — sebelumnya Ivory) |
 | Card | White |
-| Button primary | Yellow `#FCB900` + teks `#212121` |
-| Button secondary | White + border grey / Pale Grey |
+| Button primary | Yellow `#FCB900` + teks `#212121` (hover `#E0A500`) |
+| Button secondary | White + teks `#212121` + border `#E5E7EB` (hover `#F4F5F6`) |
 | Border | `#E5E7EB` |
-| Ikon | Soft Grey `#8A929D` (default) / `#B8860B` (aktif) |
-| Active navigation | Yellow accent (`#FEF4D6` bg) |
-| Disabled | Grey |
+| Ikon | Soft Grey `#8A929D` (default) / `#212121` (ikon sidebar aktif, v1.3.1) |
+| Active navigation | **Yellow `#FCB900` bg + teks `#212121`** (v1.3.1) |
+| Disabled | Grey (`#8A929D` link paginasi; tombol `opacity .6`) |
 | **Ivory `#FFFFF0`** | **Accent only** — highlight informasi, soft accent background, badge, small information panel |
 
 ---
@@ -164,7 +165,8 @@ Semua token terpusat di `assets/css/staffinc-theme.css` bagian `:root`.
 :root {
   /* Palette resmi */
   --staffinc-primary: #FCB900;
-  --staffinc-primary-dark: #E0A500;
+  --staffinc-primary-hover: #E0A500;  /* v1.3.1 — hover state tombol primary */
+  --staffinc-primary-dark: #E0A500;   /* alias primary-hover (kompatibilitas v1.2) */
   --staffinc-primary-deep: #B8860B;
   --staffinc-primary-soft: #FEF4D6;
   --staffinc-white: #FFFFFF;
@@ -216,6 +218,7 @@ komponen Bootstrap/MD2 otomatis ikut branding:
 | `--bs-font-sans-serif` | Roboto stack |
 | `--bs-card-border-*`, `--bs-card-cap-*` | radius & border card → token Staffinc |
 | `--bs-btn-*` (primary) | bg `#FCB900`, teks `#212121`, hover `#E0A500` |
+| `--bs-btn-*` (semua varian) | **v1.3.1:** remapping variable saja TIDAK cukup — MD2 core mendeklarasikan `color`/`background`/`background-image` **langsung** per varian (gradient section). Theme karena itu mendeklarasikan ulang color/border/state per varian dengan specificity setara (dimuat setelah core → menang). Lihat §6. |
 
 **Aturan emas:** jika butuh warna baru, tambahkan token `--staffinc-*` di `:root` lalu pakai
 variable-nya. Hindari hardcoded hex di komponen — itu sumber inkonsistensi.
@@ -235,7 +238,7 @@ body.g-sidenav-show
 └── main.main-content
     ├── nav.navbar-main.staffinc-navbar → hamburger + breadcrumb + search + notifikasi + user dropdown
     ├── .container-fluid.py-3            → konten halaman
-    └── footer                           → © 2026 Staffinc CX — Design System v1.3.0
+    └── footer                           → © 2026 Staffinc CX — Design System v1.3.1
 ```
 
 - Konfigurasi: `NAV_GROUPS` (menu) dan `USER` (footer sidebar) di `staffinc-layout.js`.
@@ -246,19 +249,23 @@ body.g-sidenav-show
 - Latar **white**, border kanan `--staffinc-border`, tanpa shadow berat.
 - Menu section dipisahkan label `.nav-heading` (uppercase kecil, grey).
 - Link non-aktif: ikon `#8A929D`, teks gelap.
-- Link **aktif**: bg `--staffinc-primary-soft`, ikon `--staffinc-primary-deep`, font-weight 600.
+- Link **aktif**: bg `--staffinc-primary` (`#FCB900`), teks **dan** ikon `#212121`, font-weight 600 (v1.3.1).
 - Hover: bg `--staffinc-pale-grey`.
 - Footer sidebar: kartu user (avatar inisial kuning-soft + nama + role).
 
-**Sidebar typography standard (v1.3):**
+**Sidebar typography standard (v1.3.1):**
 
 | State | Text | Icon | Background |
 |---|---|---|---|
 | Inactive | `#212121` (weight 500, 0.875rem) | `#8A929D` | transparent |
 | Hover | `#212121` | `#68717D` | `#F4F5F6` |
-| Active | `#212121` (weight 600) | `#B8860B` | `#FEF4D6` |
+| **Active** | **`#212121` (weight 600)** | **`#212121`** | **`#FCB900`** (v1.3.1 — sebelumnya `#FEF4D6`/`#B8860B`) |
 | Section label | `#68717D` (uppercase, 0.6875rem) | — | — |
 | Divider | — | — | `#E5E7EB` |
+
+Selector yang berlaku: `.staffinc-sidenav.navbar-vertical .navbar-nav .nav-link.active`
+dan `[aria-current="page"]` (di-set `staffinc-layout.js`) — specificity 0,4,0+ agar
+mengalahkan aturan core `.navbar-vertical .navbar-nav .nav-link` (0,3,0).
 
 > **Root cause white-text (diperbaiki v1.3):** core MD2 memiliki
 > `.navbar-vertical .navbar-nav .nav-link { color:#fff; font-size:.75rem }` (specificity
@@ -286,22 +293,64 @@ body.g-sidenav-show
 
 ## 6. Button Guidelines
 
-| Kelas | Gaya | Pemakaian |
-|---|---|---|
-| `.btn.btn-primary` | Fill kuning, teks `#212121` | Aksi utama 1 per area (Save, Submit, Export) |
-| `.btn.btn-secondary` | White + border grey | Aksi sekunder (Cancel, Clear) |
-| `.btn-soft-primary` / `-success` / `-danger` / `-info` / `-grey` | Tonal (soft bg + status text) | Aksi sekunder berwarna tanpa dominasi |
-| `.btn-outline-primary` dll. | Outline | Alternatif ringan |
-| `.btn-sm` / `.btn-lg` | Ukuran | Dalam tabel pakai `btn-sm` |
-| `.btn-icon` | Kotak ikon saja | Toolbar, aksi baris |
+### 6.1 Spesifikasi varian (v1.3.1 — sumber kebenaran warna tombol)
+
+| Varian | Default | Hover | Active (pressed) | Teks |
+|---|---|---|---|---|
+| **A. `.btn-primary`** | bg `#FCB900`, border `#FCB900` | bg `#E0A500` (`--staffinc-primary-hover`) | bg `#CC9900` | `#212121` |
+| **B. `.btn-secondary`** | bg `#FFFFFF`, border `#E5E7EB` | bg `#F4F5F6`, border `#D4D8DD` | bg `#E9EAEC` | `#212121` (**bukan putih**) |
+| **C. `.btn-outline-*`** | transparent, border `#8A929D` | bg `#F4F5F6` (opacity 1) | bg `#E9EAEC` | `#212121` |
+| **D. `.btn-success`** | bg `#198754` | bg `#157347` | bg `#136A40` | `#FFFFFF` |
+| **E. `.btn-info`** | bg `#0D6EFD` | bg `#0B5ED7` | bg `#0A58CA` | `#FFFFFF` |
+| **F. `.btn-warning`** | bg `#F59E0B` | bg `#DD8E09` | bg `#C98008` | `#212121` |
+| **G. `.btn-danger`** | bg `#DC3545` | bg `#BB2D3B` | bg `#B02A37` | `#FFFFFF` |
+| **H. `.btn-dark`** | bg `#333333` | bg `#2B2B2B` | bg `#262626` | `#FFFFFF` |
+| **I. `.btn-light`** | bg `#F4F5F6`, border `#E5E7EB` | bg `#E9EAEC` | bg `#DDDFE2` | `#212121` |
+| `.btn-link` | teks `#9A7B00` | `#6F5900` | — | emas gelap (kontras di atas putih) |
+| `.btn-soft-*` | soft bg + status text (tonal) | sedikit lebih gelap | — | status text |
+
+### 6.2 State consistency (semua varian)
+
+- **Default/hover/active/focus/disabled** didefinisikan per varian di §6.1; disabled =
+  warna varian dipertahankan + `opacity .6` + teks `rgba(33,33,33,.45–.55)`.
+- **Tombol putih tidak boleh berisi teks putih** — secondary/warning/light pakai `#212121`.
+- **Focus** → ring `box-shadow 0 0 0 .25rem rgba(252,185,0,.3)` (primary) / ring Bootstrap
+  varian lain; `:focus-visible` konsisten.
+- **Ikon** di dalam tombol mengikuti `color` tombol (currentColor); `.btn-close` →
+  `#68717D` (hover `#212121`), bukan putih core.
+- Paginasi: link aktif `#212121` di atas `#FCB900`; disabled `#8A929D` (ratio ≥ 3).
+- Ukuran & jarak mengikuti Bootstrap (`.btn-sm` di dalam tabel, `.btn-lg` untuk CTA);
+  `.btn-icon` kotak 2.375rem.
+
+### 6.3 Root cause putih-di-putih (diperbaiki v1.3.1)
+
+MD2 core (gradient section) mendeklarasikan **langsung** `.btn-primary, .btn.bg-gradient-primary
+{ color:#fff }` dan varian `:hover/:focus/:active`-nya, plus `.btn:not([class*=btn-outline-])
+{ border:0 }` yang mencabut border, plus `.btn-secondary { --bs-btn-bg:#737373 }` dan
+`.btn-light { --bs-btn-bg:#e5e5e5 }`, `.btn-success { --bs-btn-bg:#4CAF50 }` (Material).
+Deklarasi langsung mengalahkan remapping variable `--bs-btn-*` → theme **mendeklarasikan
+ulang** color/border/state per varian di `staffinc-theme.css` §9 (dimuat setelah core →
+specificity setara menang). **Jangan andalkan variable saja untuk tombol — selalu cek
+computed style di browser.**
+
+### 6.4 Pemakaian
+
+| Kelas | Pemakaian |
+|---|---|
+| `.btn.btn-primary` | Aksi utama 1 per area (Save, Submit, Export) |
+| `.btn.btn-secondary` | Aksi sekunder (Cancel, Clear) |
+| `.btn-soft-primary` / `-success` / `-danger` / `-info` / `-grey` | Aksi sekunder berwarna tanpa dominasi |
+| `.btn-outline-primary` dll. | Alternatif ringan |
+| `.btn-sm` / `.btn-lg` | Ukuran — dalam tabel pakai `btn-sm` |
+| `.btn-icon` | Kotak ikon saja — toolbar, aksi baris |
 
 Aturan:
 
 1. Satu tombol primary per section; sisanya secondary/soft.
 2. Teks tombol primary selalu gelap (`#212121`) — putih kurang kontras di atas kuning.
-3. Hover primary → `--staffinc-primary-dark`; fokus → ring `rgba(252,185,0,.18)`.
+3. Hover primary → `--staffinc-primary-hover` (`#E0A500`); fokus → ring kuning.
 4. Loading state: tombol + spinner (lihat halaman Notifications).
-5. Shadow tombol minimal — elevation dari shadow card saja.
+5. Shadow tombol minimal (`0 1px 2px rgba(33,33,33,.10)`) — elevation dari shadow card saja.
 
 ---
 
@@ -354,7 +403,11 @@ Pola lengkap ada di `pages/tables.html` (client-side, tanpa framework):
 
 ### 9.2 Feedback
 
-- **Alert:** `.alert` varian soft (`alert-soft-success` dll.) dengan ikon + heading opsional.
+- **Alert:** `.alert` varian soft (`alert-primary` = kuning-soft `#FEF4D6` + teks `#6B5300`,
+  `alert-success/-info/-warning/-danger` = soft bg + status text) dengan ikon + heading
+  opsional. **v1.3.1:** MD2 core menempelkan gradient vivid sebagai `background-image`
+  di atas warna soft theme (alert-primary sempat tampil pink) → theme mematikan gradient
+  (`background-image: none`) sehingga permukaan soft tampil sebagaimana designed.
 - **Toast:** helper `StaffincUI.showToast({ title, message, type, delay })` —
   type: `success | info | warning | danger`; posisi fixed bottom-right.
 - **Modal & confirm:** pola Bootstrap 5 (`data-bs-toggle="modal"`), footer kanan
@@ -518,7 +571,7 @@ Larangan ringkas: dark mode paksa, gradient besar, warna di luar palette tanpa t
 ## 15. Versioning & Maintenance
 
 - **Skema:** SemVer — `major.minor.patch` di `package.json` dan footer sidebar
-  ("Design System v1.3.0").
+  ("Design System v1.3.1").
 - **Aturan bump:**
   - patch = perbaikan bug/koreksi token;
   - minor = komponen/halaman baru (additif);
@@ -527,6 +580,7 @@ Larangan ringkas: dark mode paksa, gradient besar, warna di luar palette tanpa t
 
 | Versi | Tanggal | Perubahan |
 |---|---|---|
+| 1.3.1 | 2026-12-19 | **Sidebar active** → bg `#FCB900` + teks/ikon `#212121` (sebelumnya `#FEF4D6`/`#B8860B`); **kontras tombol** semua varian (root cause: deklarasi langsung MD2 gradient section — `.btn-primary` hover pink `#e91e63`, secondary `#737373`, light `#e5e5e5`, success Material `#4CAF50`, teks putih di atas putih/kuning); token `--staffinc-primary-hover`; paginasi disabled `#8A929D`; `.btn-close` grey; **alert gradient dimatikan** (soft tonal tampil); badge primary → gradient kuning brand |
 | 1.3.0 | 2026-12-19 | Fix sidebar text (root cause: MD2 `color:#fff` specificity); background utama Ivory → **Pale Grey #F4F5F6** (`--staffinc-background`/`--staffinc-surface`); Ivory jadi accent-only; sidebar typography standard; `index.html` → demo navigation hub; deploy online via GitHub Pages |
 | 1.2.0 | 2026-12-19 | Branding penuh Staffinc CX; shared layout inject; katalog Components; 10 halaman demo; lokalisasi font; hapus Chart.extension & bootstrap-notify (butuh jQuery / tak kompatibel Chart.js v4) |
 | 1.1.x | — | (baseline v1.1 tidak ditemukan — dibangun dari source original) |

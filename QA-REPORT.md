@@ -1,7 +1,7 @@
-# QA / Verification Report — Staffinc CX Design System v1.3
+# QA / Verification Report — Staffinc CX Design System v1.3.1
 
 - **Tanggal:** 19 Desember 2026
-- **Versi:** v1.3 (re-verifikasi di atas baseline v1.2 — bagian bawah laporan ini)
+- **Versi:** v1.3.1 (re-verifikasi di atas v1.3 — bagian "Re-verification v1.3.1" terbaru)
 - **Lingkup:** 10 halaman demo + index, desktop 1440×900 & mobile 390×844
 - **Metode:** Playwright (chromium) headless — capture console error, page error, failed
   request, HTTP ≥400 per halaman; screenshot 16 file; pixel sampling (PIL) untuk verifikasi
@@ -24,6 +24,108 @@
 
 Probe fungsional: **12/12 passed** (tables 7, nav 2, feedback 2, auth 1) + probe forms
 (5 field invalid + 5 pesan error saat submit kosong; dropzone, multi-select, counter ada).
+
+---
+
+## Re-verification v1.3.1 (19 Desember 2026) — sidebar active & button contrast
+
+Lingkup v1.3.1: FIX #1 sidebar active color, FIX #2 kontras semua varian tombol,
++ temuan tambahan (alert gradient, badge primary, paginasi disabled). Metode: computed
+style probe (rig 24 tombol × state), audit kontras WCAG per halaman, pixel sampling
+before/after (PIL), sweep 11 halaman + responsive 4 viewport + probe fungsional ulang.
+
+### 1. FIX #1 — Sidebar active (PASS)
+
+| Properti | Sebelum (v1.3) | Sesudah (v1.3.1) | Bukti |
+|---|---|---|---|
+| Active background | `#FEF4D6` (kuning-soft) | **`rgb(252,185,0)` = #FCB900** | computed style probe |
+| Active text | #212121 | **#212121** (weight 600) ✓ | computed style |
+| Active icon | #B8860B | **#212121** | computed style |
+| `aria-current` | "page" | "page" ✓ (staffinc-layout.js) | DOM probe |
+| Inactive | white bg / #212121 / #8A929D | tetap ✓ | computed style |
+| Hover | #F4F5F6 | #F4F5F6 ✓ | hover probe `rgb(244,245,246)` |
+
+Pixel evidence (area sidebar 0–260px, dashboard): piksel kuning `#FCB900` **0 → 6.883 px**;
+soft-yellow `#FEF4D6` 10.811 → 3.910 px; piksel gelap (teks+ikon) 1.454 → 1.586 px.
+Screenshot: `screenshots/v131-sidebar-active.png` (close-up) vs `v13-01-dashboard.png`.
+Konsisten di semua halaman (selector `.staffinc-sidenav.navbar-vertical .navbar-nav
+.nav-link.active` + `[aria-current="page"]`, specificity 0,4,0+ — tidak diubah turunannya).
+
+### 2. FIX #2 — Kontras tombol (PASS)
+
+**Root cause:** MD2 core mendeklarasikan langsung per varian — `.btn-primary,
+.btn.bg-gradient-primary { color:#fff }` + `:hover` bg pink `#e91e63`, `.btn-secondary
+{ --bs-btn-bg:#737373 }` + hover `#737373`, `.btn-light { --bs-btn-bg:#e5e5e5 }`,
+`.btn-success { --bs-btn-bg:#4CAF50 }` (Material), `.btn:not([class*=btn-outline-])
+{ border:0 }`, `.btn-close { --bs-btn-close-color:#fff }`. Deklarasi langsung ini
+mengalahkan remapping variable `--bs-btn-*` → secondary tampil putih-di-putih (ratio 1.00),
+primary white-on-yellow (1.74), btn-close tak terlihat (1.10).
+
+**Hasil audit kontras WCAG (probe rig 24 state + sweep halaman):**
+
+| Halaman | Low-contrast sebelum | Sesudah |
+|---|---|---|
+| components | 26 elemen | **0** |
+| tables | (audit v1.3: row-action/page-link oke) | **0** |
+| notifications | — | **0** |
+| forms | — | **0** |
+
+Rig 24/24 pass (≥3.0; disabled ≥1.8): primary 9.26 (#212121 di #FCB900) · secondary
+16.10 · warning 7.50 · light 14.75 · outline 16.10 · link 4.03 (#9A7B00) · icon 9.26.
+
+**State matrix (computed style, semua pass sesuai spesifikasi §6.1 DESIGN-SYSTEM):**
+
+| State | Primary | Secondary | Outline | Catatan |
+|---|---|---|---|---|
+| Default | #FCB900/#212121 ✓ | #FFFFFF/#212121 + border #E5E7EB ✓ | transparent/#212121 + border #8A929D ✓ | |
+| Hover | **#E0A500** ✓ (sebelum pink #e91e63) | **#F4F5F6** ✓ (sebelum #737373) | **#F4F5F6**, opacity 1 ✓ (sebelum transparent + opacity .75) | |
+| Pressed (.active) | #CC9900 ✓ | #E9EAEC ✓ | #E9EAEC ✓ | |
+| Focus | ring `rgba(252,185,0,.3)` 4px ✓ | ring varian ✓ | — | |
+| Disabled | opacity .6, teks rgba(33,33,33,.55) ✓ | opacity .6 ✓ | — | tetap dikenali |
+
+Tombol khusus terverifikasi: **table action** (Add employee #212121 di #FCB900, ratio 9.26;
+row-action soft-grey #68717D di #F4F5F6, 4.53), **bulk toggle** (#6B5300 di #FEF4D6, 6.68),
+**paginasi** (active #212121, ratio 9.26; **disabled #8A929D, ratio 3.14** — sebelum
+#C9CDD3 ratio 1.60), **modal action** (probe modal 12/12), **form submit**, **dropdown**,
+**btn-close** (#68717D → hover #212121, ratio pass), **icon button** (.btn-icon 9.26).
+
+Pixel evidence crop `#buttons` (before v13 vs after v131, 1440×3200): 28.730 px berubah —
+success #4CAF50→**#198754**, info #1A73E8→**#0D6EFD**, light #e5e5e5→**#F4F5F6**, teks
+gelap 2.951→**4.381 px** (+48%), btn-close putih→grey, shadow pink MD2→calm shadow.
+
+### 3. Temuan tambahan (documented, fixed)
+
+| Temuan | Sebelum | Sesudah | Bukti |
+|---|---|---|---|
+| `.alert-primary` dst. — MD2 gradient vivid (pink/hijau/biru/orange/merah) digambar di atas soft tonal theme | alert-primary tampil **pink** (37.522 px pink; teks #6B5300 di atas pink ratio ≈ 1.48) | `background-image:none` → soft yellow #FEF4D6 (37.182 px; ratio ≈ 6.4) | probe computed + pixel band y2040–2300 |
+| `.badge.bg-gradient-primary` | gradient pink MD2 | **gradient kuning brand** #FCB900→#E0A500 + teks #212121 | computed style probe |
+| `.badge.bg-gradient-warning` | teks putih di gradient oranye (rendah kontras) | teks #212121 | computed style |
+| Paginasi disabled | #C9CDD3 (ratio 1.60) | #8A929D (ratio 3.14) | computed style |
+
+### 4. QA ulang penuh v1.3.1 — PASS
+
+- **Sweep 11 halaman** @1440×900: 0 console error / pageerror / failed request / HTTP ≥400
+  (index, dashboard, components, forms, tables, notifications, login, forgot, reset,
+  profile, 404). Screenshot `screenshots/v131-*.png`.
+- **Responsive:** 1366×768, 768×1024 (+ tables), 390×844 (+ sidebar off-canvas) —
+  `v131-r-*.png`; card overflow 0, nav text truncation 0.
+- **Fungsional:** probe 12/12 + forms probe ulang (5 invalid + 5 error visible; dropzone,
+  multi-select, file input ada) — tidak ada regresi dari v1.3.
+- **Interaksi:** modal, toast, search tabel — `v131-14-modal.png`, `v131-15-toast.png`,
+  `v131-16-tables-search.png`.
+- **Online demo:** diverifikasi setelah push — lihat §Deployment di bawah (v1.3.1).
+
+### 5. Before/after screenshots (mapping)
+
+| Sebelum (v1.3) | Sesudah (v1.3.1) |
+|---|---|
+| `v13-01-dashboard.png` | `v131-01-dashboard.png` + close-up `v131-sidebar-active.png` |
+| `v13-02-components.png` / `v13-11-components-full.png` | `v131-02-components.png` / `v131-11-components-full.png` + close-up `v131-buttons.png`, `v131-badges.png` |
+| `v13-r-*.png` (responsive) | `v131-r-*.png` |
+| `v13-14/15/16-*.png` (interaksi) | `v131-14/15/16-*.png` |
+
+**Kesimpulan v1.3.1: PASS.** Sidebar active = Staffinc Yellow identitas; seluruh varian
+tombol terbaca di semua state; tidak ada regresi fungsional/responsive dari v1.3.
 
 ---
 

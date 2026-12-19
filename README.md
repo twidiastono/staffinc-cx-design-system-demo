@@ -1,4 +1,4 @@
-# Staffinc CX Design System — Bootstrap Template v1.3
+# Staffinc CX Design System — Bootstrap Template v1.3.1
 
 Reusable UI Design System untuk seluruh aplikasi internal **Staffinc CX**, dibangun di atas
 [Material Dashboard 2 Free (Creative Tim, MIT)](https://www.creative-tim.com/product/material-dashboard)
@@ -9,10 +9,21 @@ dengan branding resmi Staffinc CX.
 > (Workplace Workflow, Merchant Mapping, Employee Lifecycle, Deployment Management, CCTV
 > Monitoring, dsb.) cukup mengambil template ini dan mengembangkan fitur bisnis di atasnya.
 
-- **Versi:** 1.3.0
+- **Versi:** 1.3.1
 - **Stack:** HTML + Bootstrap 5 + CSS + vanilla JS (tanpa build step, tanpa dependency)
 - **License:** MIT (source template Creative Tim) + branding Staffinc CX
 - **Online demo:** <https://twidiastono.github.io/staffinc-cx-design-system-demo/> (GitHub Pages)
+
+**Yang baru di v1.3.1 (patch — tanpa rebuild):**
+- Sidebar menu **aktif** → background Staffinc Yellow `#FCB900` + teks/ikon `#212121`
+  (sebelumnya kuning-soft `#FEF4D6` + ikon `#B8860B`).
+- **Kontras seluruh varian tombol** diperbaiki (audit semua halaman): secondary/white
+  tidak lagi berisi teks putih, hover primary `#E0A500` (bukan pink MD2), success/info/
+  warning/light/dark mengikuti spesifikasi brand, state default/hover/active/focus/disabled
+  konsisten, paginasi disabled terbaca, `.btn-close` grey.
+- Token baru `--staffinc-primary-hover: #E0A500`; gradient pink MD2 pada **alert** dan
+  badge primary dimatikan/diganti gradient kuning brand.
+- Detail lengkap: `DESIGN-SYSTEM.md` §2.2, §5.2, §6, §15 + `QA-REPORT.md`.
 
 ---
 

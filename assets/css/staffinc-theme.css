@@ -88,7 +88,8 @@
 :root {
   /* --- Official Staffinc CX palette --- */
   --staffinc-primary: #FCB900;          /* Primary button, active menu, highlight */
-  --staffinc-primary-dark: #E0A500;     /* Hover / pressed state of primary */
+  --staffinc-primary-hover: #E0A500;    /* Hover / pressed state of primary */
+  --staffinc-primary-dark: #E0A500;     /* Alias — kept for v1.2 compatibility */
   --staffinc-primary-deep: #B8860B;     /* Readable gold for text/icons on light */
   --staffinc-primary-soft: #FEF4D6;     /* Soft yellow surface (active nav, chips) */
   --staffinc-white: #FFFFFF;            /* Card, navbar, sidebar (main surface) */
@@ -366,14 +367,18 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .staffinc-sidenav.navbar-vertical .navbar-nav .nav-item:hover .nav-link i,
 .staffinc-sidenav.navbar-vertical .navbar-nav .nav-link:hover i { color: var(--staffinc-grey-text); }
 
-/* Active state — yellow accent */
-.staffinc-sidenav.navbar-vertical .navbar-nav .nav-link.active {
-  background-color: var(--staffinc-primary-soft);
+/* Active state — Staffinc Yellow identity (v1.3.1) */
+.staffinc-sidenav.navbar-vertical .navbar-nav .nav-link.active,
+.staffinc-sidenav.navbar-vertical .navbar-nav .nav-link[aria-current="page"] {
+  background-color: var(--staffinc-primary); /* #FCB900 */
   background-image: none;
-  color: var(--staffinc-text);
+  color: var(--staffinc-text);               /* #212121 */
   font-weight: 600;
 }
-.staffinc-sidenav.navbar-vertical .navbar-nav .nav-link.active i { color: var(--staffinc-primary-deep); }
+.staffinc-sidenav.navbar-vertical .navbar-nav .nav-link.active i,
+.staffinc-sidenav.navbar-vertical .navbar-nav .nav-link[aria-current="page"] i {
+  color: var(--staffinc-text);               /* #212121 icon on yellow */
+}
 
 /* User block pinned at the bottom of the sidebar */
 .staffinc-sidenav-footer {
@@ -608,11 +613,23 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
     box-shadow var(--staffinc-transition);
 }
 
+/* ==========================================================================
+   9. BUTTONS — v1.3.1 contrast system
+   ROOT CAUSE: MD2 core declares `color: #fff` DIRECTLY on variant buttons
+   (`.btn-primary, .btn.bg-gradient-primary { color:#fff }` + :hover/:focus),
+   `.btn:not([class*=btn-outline-]) { border: 0 }` strips borders, and the
+   :active rules paint the old pink `#e91e63`. Direct declarations beat
+   `.btn { color: var(--bs-btn-color) }` no matter how variables are remapped.
+   STRATEGY: re-declare color/border per variant with equal-or-higher
+   specificity in the theme (loaded AFTER core → equal specificity wins).
+   ========================================================================== */
+
+/* --- A. Primary: yellow bg, dark text --- */
 .btn-primary {
   --bs-btn-bg: #FCB900;
   --bs-btn-border-color: #FCB900;
   --bs-btn-color: #212121;
-  --bs-btn-hover-bg: #E0A500;
+  --bs-btn-hover-bg: var(--staffinc-primary-hover, #E0A500);
   --bs-btn-hover-border-color: #E0A500;
   --bs-btn-hover-color: #212121;
   --bs-btn-active-bg: #CC9900;
@@ -622,40 +639,177 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
   --bs-btn-disabled-border-color: #FCB900;
   --bs-btn-disabled-color: rgba(33, 33, 33, 0.55);
   --bs-btn-focus-shadow-rgb: 252, 185, 0;
+  color: #212121;
+}
+.btn.btn-primary { border: 1px solid #FCB900; }
+.btn-primary:hover, .btn-primary:focus, .btn-primary.focus,
+.btn-primary:active, .btn-primary.active,
+.show > .btn-primary.dropdown-toggle,
+.btn.bg-gradient-primary, .btn.bg-gradient-primary:hover, .btn.bg-gradient-primary:focus,
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active {
+  color: #212121;
+}
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active,
+.show > .btn-primary.dropdown-toggle {
+  background-color: #CC9900;
+  border-color: #CC9900;
 }
 .btn-primary:focus-visible,
 .btn-check:checked + .btn-primary { box-shadow: 0 0 0 0.25rem rgba(252, 185, 0, 0.3); }
+/* v1.3.1 — core declares `background-color:#e91e63` DIRECTLY on
+   .btn-primary:hover/:focus/.bg-gradient-primary:hover (0,2,0); a variable
+   remap cannot beat a direct declaration → override directly. */
+.btn-primary:hover, .btn-primary:focus, .btn-primary.focus,
+.btn.bg-gradient-primary:hover, .btn.bg-gradient-primary:focus,
+.btn.bg-gradient-primary.focus {
+  background-color: var(--staffinc-primary-hover, #E0A500);
+  border-color: var(--staffinc-primary-hover, #E0A500);
+}
 
+/* --- B. Secondary / White: white bg, DARK text, grey border --- */
 .btn-secondary {
   --bs-btn-bg: #FFFFFF;
   --bs-btn-border-color: #E5E7EB;
-  --bs-btn-color: #333333;
+  --bs-btn-color: #212121;
   --bs-btn-hover-bg: #F4F5F6;
   --bs-btn-hover-border-color: #D4D8DD;
   --bs-btn-hover-color: #212121;
   --bs-btn-active-bg: #E9EAEC;
   --bs-btn-active-border-color: #D4D8DD;
   --bs-btn-active-color: #212121;
+  --bs-btn-disabled-bg: #FFFFFF;
+  --bs-btn-disabled-border-color: #E5E7EB;
+  --bs-btn-disabled-color: rgba(33, 33, 33, 0.45);
+  color: #212121;
+}
+.btn.btn-secondary { border: 1px solid #E5E7EB; }
+.btn-secondary:hover, .btn-secondary:focus, .btn-secondary.focus,
+.btn-secondary:active, .btn-secondary.active,
+.show > .btn-secondary.dropdown-toggle,
+.btn.bg-gradient-secondary, .btn.bg-gradient-secondary:hover,
+.btn-secondary:not(:disabled):not(.disabled):active,
+.btn-secondary:not(:disabled):not(.disabled).active {
+  color: #212121;
+}
+/* v1.3.1 — core paints `#737373` directly on .btn-secondary:hover (0,2,0)
+   and on :active (0,5,0) → override directly so hover stays pale grey. */
+.btn-secondary:hover, .btn-secondary:focus, .btn.bg-gradient-secondary:hover,
+.btn.bg-gradient-secondary:focus {
+  background-color: #F4F5F6;
+  border-color: #D4D8DD;
+}
+.btn-secondary:not(:disabled):not(.disabled):active,
+.btn-secondary:not(:disabled):not(.disabled).active,
+.show > .btn-secondary.dropdown-toggle,
+.btn.bg-gradient-secondary:not(:disabled):not(.disabled):active,
+.btn.bg-gradient-secondary:not(:disabled):not(.disabled).active,
+.show > .btn.bg-gradient-secondary.dropdown-toggle {
+  background-color: #E9EAEC;
+  border-color: #D4D8DD;
 }
 
-.btn-outline-primary {
+/* --- C. Outline family: transparent bg, dark text, soft-grey border --- */
+.btn-outline-primary, .btn-outline-secondary, .btn-outline-success,
+.btn-outline-info, .btn-outline-warning, .btn-outline-danger,
+.btn-outline-light, .btn-outline-dark {
+  --bs-btn-color: #212121;
+  --bs-btn-border-color: #8A929D;
+  --bs-btn-hover-bg: #F4F5F6;
+  --bs-btn-hover-border-color: #8A929D;
+  --bs-btn-hover-color: #212121;
+  --bs-btn-active-bg: #E9EAEC;
+  --bs-btn-active-border-color: #8A929D;
+  --bs-btn-active-color: #212121;
+  --bs-btn-disabled-color: rgba(33, 33, 33, 0.45);
+  background-color: transparent;
+  color: #212121;
+  border: 1px solid #8A929D;
+}
+.btn-outline-primary:hover:not(.active), .btn-outline-secondary:hover:not(.active),
+.btn-outline-success:hover:not(.active), .btn-outline-info:hover:not(.active),
+.btn-outline-warning:hover:not(.active), .btn-outline-danger:hover:not(.active),
+.btn-outline-light:hover:not(.active), .btn-outline-dark:hover:not(.active) {
+  color: #212121;
+  /* v1.3.1 — core sets transparent bg + opacity .75 on outline hover;
+     spec C wants a pale-grey hover surface at full opacity. */
+  background-color: #F4F5F6;
+  opacity: 1;
+}
+
+/* --- D–I. Solid variants (spec palette) --- */
+.btn-success {
+  --bs-btn-bg: #198754; --bs-btn-border-color: #198754; --bs-btn-color: #FFFFFF;
+  --bs-btn-hover-bg: #157347; --bs-btn-hover-border-color: #157347; --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-active-bg: #136A40; --bs-btn-active-border-color: #136A40; --bs-btn-active-color: #FFFFFF;
+  color: #FFFFFF;
+}
+.btn-info {
+  --bs-btn-bg: #0D6EFD; --bs-btn-border-color: #0D6EFD; --bs-btn-color: #FFFFFF;
+  --bs-btn-hover-bg: #0B5ED7; --bs-btn-hover-border-color: #0A58CA; --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-active-bg: #0A58CA; --bs-btn-active-border-color: #0A53BE; --bs-btn-active-color: #FFFFFF;
+  color: #FFFFFF;
+}
+.btn-warning {
+  --bs-btn-bg: #F59E0B; --bs-btn-border-color: #F59E0B; --bs-btn-color: #212121;
+  --bs-btn-hover-bg: #DD8E09; --bs-btn-hover-border-color: #D18609; --bs-btn-hover-color: #212121;
+  --bs-btn-active-bg: #C98008; --bs-btn-active-border-color: #BD7908; --bs-btn-active-color: #212121;
+  color: #212121;
+}
+.btn-danger {
+  --bs-btn-bg: #DC3545; --bs-btn-border-color: #DC3545; --bs-btn-color: #FFFFFF;
+  --bs-btn-hover-bg: #BB2D3B; --bs-btn-hover-border-color: #B02A37; --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-active-bg: #B02A37; --bs-btn-active-border-color: #A52834; --bs-btn-active-color: #FFFFFF;
+  color: #FFFFFF;
+}
+.btn-dark {
+  --bs-btn-bg: #333333; --bs-btn-border-color: #333333; --bs-btn-color: #FFFFFF;
+  --bs-btn-hover-bg: #2B2B2B; --bs-btn-hover-border-color: #292929; --bs-btn-hover-color: #FFFFFF;
+  --bs-btn-active-bg: #262626; --bs-btn-active-border-color: #242424; --bs-btn-active-color: #FFFFFF;
+  color: #FFFFFF;
+}
+.btn-light {
+  --bs-btn-bg: #F4F5F6; --bs-btn-border-color: #E5E7EB; --bs-btn-color: #212121;
+  --bs-btn-hover-bg: #E9EAEC; --bs-btn-hover-border-color: #D4D8DD; --bs-btn-hover-color: #212121;
+  --bs-btn-active-bg: #DDDFE2; --bs-btn-active-border-color: #D4D8DD; --bs-btn-active-color: #212121;
+  --bs-btn-disabled-color: rgba(33, 33, 33, 0.45);
+  color: #212121;
+}
+.btn.btn-light { border: 1px solid #E5E7EB; }
+/* beat core direct-color rules on hover/focus/active */
+.btn-success:hover, .btn-success:focus, .btn-success.focus,
+.btn-info:hover, .btn-info:focus, .btn-info.focus,
+.btn-warning:hover, .btn-warning:focus, .btn-warning.focus,
+.btn-danger:hover, .btn-danger:focus, .btn-danger.focus,
+.btn-dark:hover, .btn-dark:focus, .btn-dark.focus,
+.btn-light:hover, .btn-light:focus, .btn-light.focus,
+.btn.bg-gradient-success:hover, .btn.bg-gradient-info:hover,
+.btn.bg-gradient-warning:hover, .btn.bg-gradient-danger:hover,
+.btn.bg-gradient-dark:hover, .btn.bg-gradient-light:hover { color: inherit; }
+.btn-warning:not(:disabled):not(.disabled):active,
+.btn-warning:not(:disabled):not(.disabled).active { color: #212121; }
+.btn.bg-gradient-warning, .btn.bg-gradient-light { color: #212121; }
+
+/* --- Link button (core forces pink #e91e63) --- */
+.btn-link {
   --bs-btn-color: #9A7B00;
-  --bs-btn-border-color: #FCB900;
-  --bs-btn-hover-bg: #FEF4D6;
-  --bs-btn-hover-border-color: #FCB900;
-  --bs-btn-hover-color: #6B5300;
-  --bs-btn-active-bg: #FCE39A;
-  --bs-btn-active-border-color: #FCB900;
-  --bs-btn-active-color: #6B5300;
+  --bs-btn-hover-color: #6F5900;
+  color: #9A7B00;
 }
+.btn-link:hover, .btn-link:focus { color: #6F5900; }
 
-.btn-success { --bs-btn-bg: #43A047; --bs-btn-border-color: #43A047; }
-.btn-info { --bs-btn-bg: #1E88E5; --bs-btn-border-color: #1E88E5; }
-.btn-warning { --bs-btn-bg: #FB8C00; --bs-btn-border-color: #FB8C00; --bs-btn-color: #FFFFFF; }
-.btn-danger { --bs-btn-bg: #E53935; --bs-btn-border-color: #E53935; }
-.btn-light { --bs-btn-bg: #F4F5F6; --bs-btn-border-color: #E5E7EB; --bs-btn-color: #333333;
-  --bs-btn-hover-bg: #E9EAEC; --bs-btn-hover-border-color: #D4D8DD; --bs-btn-hover-color: #212121; }
-.btn-dark { --bs-btn-bg: #212121; --bs-btn-border-color: #212121; }
+/* --- Close button (core forces white X — invisible on white/soft surfaces) --- */
+.btn-close { --bs-btn-close-color: #68717D; }
+.btn-close:hover { --bs-btn-close-color: #212121; }
+
+/* --- Pagination disabled link must stay recognizable --- */
+.page-link:disabled, .page-link.disabled,
+.page-item.disabled .page-link, .page-item.disabled .page-link:hover,
+.page-item.disabled .page-link:focus { color: #8A929D; }
+
+/* --- Disabled buttons stay recognizable across all variants --- */
+.btn:disabled, .btn.disabled, .btn.disabled:hover { opacity: 0.6; }
 
 /* Soft (tonal) buttons — secondary surface style */
 .btn-soft {
@@ -716,7 +870,13 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .badge-sm { font-size: 0.625rem; padding: 0.25em 0.55em; }
 
 /* Solid status badges keep white text */
-.badge.bg-gradient-primary { color: #212121; }
+/* v1.3.1 — brand: primary badge = Staffinc yellow gradient (core ships
+   pink #EC407A→#D81B60); warning gradient gets dark text for contrast. */
+.badge.bg-gradient-primary {
+  background-image: linear-gradient(195deg, #FCB900 0%, #E0A500 100%);
+  color: #212121;
+}
+.badge.bg-gradient-warning { color: #212121; }
 
 /* Soft badges for tables and lists */
 .badge-soft-success { background-color: var(--staffinc-success-soft); color: var(--staffinc-success-text); }
@@ -926,7 +1086,8 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
   color: var(--staffinc-text);
 }
 .page-item.disabled .page-link {
-  color: #C9CDD3;
+  /* v1.3.1 — was #C9CDD3 (ratio 1.6, unreadable); keep recognizable disabled grey */
+  color: #8A929D;
   background-color: transparent;
   border-color: var(--staffinc-border);
 }
@@ -947,6 +1108,14 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
 .alert-warning { background-color: var(--staffinc-warning-soft); border-color: #FFE0B2; color: var(--staffinc-warning-text); }
 .alert-danger { background-color: var(--staffinc-danger-soft); border-color: #FFCDD2; color: var(--staffinc-danger-text); }
 .alert-secondary { background-color: var(--staffinc-pale-grey); border-color: var(--staffinc-border); color: var(--staffinc-grey-text); }
+/* v1.3.1 — MD2 core paints vivid gradients (pink/green/blue/orange/red) as
+   background-IMAGE over these soft tonal colors, nullifying the design and
+   dropping text contrast (e.g. #6B5300 on pink gradient = 1.48). Kill the
+   image so the soft surfaces render as intended. */
+.alert-primary, .alert-success, .alert-info, .alert-warning,
+.alert-danger, .alert-secondary, .alert-light, .alert-dark {
+  background-image: none;
+}
 .alert .alert-link { color: inherit; font-weight: 600; }
 .alert-heading { font-weight: 600; font-size: 0.9375rem; }
 .alert-dismissible .btn-close { padding: 0.65rem; }
