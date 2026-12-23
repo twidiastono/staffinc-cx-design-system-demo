@@ -139,12 +139,8 @@ cat > "$PLIST" <<EOF
     <key>ProgramArguments</key>
     <array>
         <string>$PY</string>
-        <string>-m</string>
-        <string>http.server</string>
+        <string>$PROJECT_DIR/serve-demo.py</string>
         <string>$PORT</string>
-        <string>--bind</string>
-        <string>127.0.0.1</string>
-        <string>--directory</string>
         <string>$PROJECT_DIR</string>
     </array>
     <key>RunAtLoad</key>
@@ -178,7 +174,7 @@ else
   echo "      LaunchAgent plist siap di $PLIST (auto-start saat login berikutnya)."
   launchctl bootout "$DOMAIN/$LABEL" >/dev/null 2>&1 || true  # cegah job duplikat
   cd "$PROJECT_DIR"
-  nohup "$PY" -c "import os; os.setsid(); os.execvp('$PY', ['$PY','-m','http.server','$PORT','--bind','127.0.0.1','--directory','$PROJECT_DIR'])" >> "$LOG_FILE" 2>&1 &
+  nohup "$PY" -c "import os; os.setsid(); os.execvp('$PY', ['$PY','$PROJECT_DIR/serve-demo.py','$PORT','$PROJECT_DIR'])" >> "$LOG_FILE" 2>&1 &
   pid="$!"
   disown "$pid" 2>/dev/null || true
 fi

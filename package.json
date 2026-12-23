@@ -5,9 +5,9 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "start": "python3 -m http.server 8090",
-    "serve": "python3 -m http.server 8090",
-    "serve:8091": "python3 -m http.server 8091"
+    "start": "python3 serve-demo.py 8090 .",
+    "serve": "python3 serve-demo.py 8090 .",
+    "serve:8091": "python3 serve-demo.py 8091 ."
   },
   "keywords": [
     "design-system",

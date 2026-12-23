@@ -71,8 +71,8 @@ cd staffinc-cx-design-system
 ./start-demo.sh          # lalu buka http://localhost:8090
 
 # Alternatif manual (tanpa skrip):
-python3 -m http.server 8090
-npm start                # sama dengan python3 -m http.server 8090
+python3 serve-demo.py 8090 .     # server + cache policy (no-cache HTML, asset berversi 7 hari)
+npm start                # sama dengan python3 serve-demo.py 8090 .
 npm run serve:8091       # fallback ke 8091
 ```
 
@@ -239,6 +239,14 @@ Empat skrip siap pakai (tanpa dependency — macOS `launchd` + Python stdlib):
 ./status-demo.sh   # status: mode, PID, port, URL, HTTP response, lokasi log
 ./restart-demo.sh  # stop → start → status
 ```
+
+Server = `serve-demo.py` (subclass `http.server` + **cache policy**):
+- HTML → `Cache-Control: no-cache` → browser selalu revalidate (304), sehingga
+  navigasi antar menu tidak pernah menyajikan halaman basi dari cache (fix kasus
+  "dashboard berubah, menu lain belum").
+- Asset berversi (`?v=x.y.z`) → `max-age=604800` (7 hari); URL berubah tiap bump
+  versi → cache busting otomatis.
+- Asset vendor/gambar tanpa versi → revalidate murah via 304.
 
 Perilaku `start-demo.sh`:
 - **Port 8090** target utama; bila dipakai proses lain → dilaporkan + otomatis **8091**
