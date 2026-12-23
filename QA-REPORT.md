@@ -42,6 +42,7 @@ abu semi-transparan (lawan rule `.blur` MD yang `!important`). Bump versi
 | Background navbar saat scroll | putih `rgba(255,255,255,.9) !important` | **abu semi-transparan** `rgba(244,245,246,.92) !important` | computed probe setelah `scrollY>5` (class `.blur` aktif) |
 | Hamburger bare + teks 6px | ✓ (v1.4.0) | tetap ✓ | computed probe (regresi) |
 | Sweep penuh 11 halaman | 0 issues | 0 issues — `sweep-local.js` | sweep log |
+| Cache-busting | tanpa param | `?v=1.4.1` pada theme.css + layout.js di 12 file HTML (HTTP 200 dgn param) | curl + grep |
 
 **Kesimpulan v1.4.1: PASS.** Demo online diverifikasi ulang setelah push.
 

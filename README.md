@@ -23,6 +23,9 @@ dengan branding resmi Staffinc CX.
   di bawah tetap terbaca.
 - Hasil v1.4.0 dipertahankan: hamburger **bare**, teks breadcrumb tetap turun 6px,
   Action menu tombol footer kuning.
+- **Cache-busting**: referensi `staffinc-theme.css` & `staffinc-layout.js` dipasangi
+  `?v=<versi>` di semua halaman — setiap bump versi otomatis Invalidate cache browser
+  (fix kasus "sudah deploy tapi browser masih menampilkan versi lama").
 
 **Yang baru di v1.4.0 (minor — additif; pola komponen baru):**
 - **Header/navbar**: hamburger sidebar jadi **bare** (tanpa kotak/wrapper tombol — guard
