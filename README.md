@@ -35,12 +35,13 @@ Tidak ada instalasi dependency. Yang dibutuhkan hanya **static file server**.
 # Masuk ke folder project
 cd staffinc-cx-design-system
 
-# Jalankan dev server di port 8090 (default)
+# Cara utama: skrip server (lihat §6 — launchd + health check)
+./start-demo.sh          # lalu buka http://localhost:8090
+
+# Alternatif manual (tanpa skrip):
 python3 -m http.server 8090
-# atau
-npm start            # sama dengan python3 -m http.server 8090
-# atau jika port 8090 dipakai project lain
-npm run serve:8091   # fallback ke 8091
+npm start                # sama dengan python3 -m http.server 8090
+npm run serve:8091       # fallback ke 8091
 ```
 
 Lalu buka: **http://localhost:8090** — `index.html` adalah **demo navigation hub** dengan
@@ -198,16 +199,31 @@ Shared layout dikonfigurasi lewat atribut `<body>` — tidak ada duplikasi marku
 
 ## 6. Development Server
 
+Empat skrip siap pakai (tanpa dependency — macOS `launchd` + Python stdlib):
+
 ```bash
-# Cek port dulu
-lsof -i :8090            # macOS/Linux
-# Jalankan
-python3 -m http.server 8090 --bind 127.0.0.1
+./start-demo.sh    # jalankan server; cek dulu apakah sudah jalan (tanpa duplikat)
+./stop-demo.sh     # hentikan HANYA server milik project ini
+./status-demo.sh   # status: mode, PID, port, URL, HTTP response, lokasi log
+./restart-demo.sh  # stop → start → status
 ```
 
-- Target: `http://localhost:8090`
-- Fallback: `8091` (jangan matikan proses lain yang sedang berjalan)
-- Tidak ada watcher/build — perubahan file langsung terlihat dengan refresh browser.
+Perilaku `start-demo.sh`:
+- **Port 8090** target utama; bila dipakai proses lain → dilaporkan + otomatis **8091**
+  (pemilik port tidak dimatikan). Kedua port dipakai asing → error.
+- Document root = folder project (`--directory`), `index.html` reachable di `/`.
+- Bind ke `127.0.0.1`; state di `.local/` (`server.pid`, `server.port`, `server.mode`,
+  `server.log`) — dikecualikan dari ZIP & GitHub Pages.
+
+Persistensi (macOS):
+- Skrip menulis LaunchAgent `com.staffinc.cx-demo` ke `~/Library/LaunchAgents/`
+  (`RunAtLoad` + `KeepAlive`) → server **auto-start saat login** dan **pulih otomatis**
+  bila proses mati.
+- Bila `launchctl bootstrap` tidak tersedia di konteks berjalan (mis. sandbox/izin),
+  fallback `nohup + setsid` (tetap independen dari terminal); LaunchAgent mengambil
+  alih di login berikutnya. `status-demo.sh` menampilkan mode aktif.
+
+Tidak ada watcher/build — perubahan file langsung terlihat dengan refresh browser.
 
 ---
 
@@ -221,7 +237,7 @@ python3 -m http.server 8090 --bind 127.0.0.1
 | Ikon kotak/teks muncul | Font Material Icons Round tidak ter-load — cek path `assets/fonts/material-icons-round.woff2`. |
 | Scroll utama tidak jalan, konten terpotong | `material-dashboard.js` menginisialisasi PerfectScrollbar pada `.main-content` — normal; scroll terjadi di dalam main content. |
 | Chart kosong | Chart.js hanya dibutuhkan di dashboard (`chartjs.min.js`). Pastikan bukan 404. |
-| Port 8090 used | Jalankan `python3 -m http.server 8091`, akses `http://localhost:8091`. |
+| Port 8090 dipakai proses lain | `./start-demo.sh` otomatis melaporkan konflik dan pindah ke 8091 (proses lain tidak dimatikan). |
 | Toast tidak muncul | Gunakan `StaffincUI.showToast({...})` dari `staffinc-layout.js` (Bootstrap 5 toast; plugin notify bawaan template sudah dilepas karena butuh jQuery). |
 
 ---

@@ -1,9 +1,10 @@
 #!/bin/bash
 # =============================================================================
 # Staffinc CX Design System — LOCAL DEMO SERVER : RESTART
-# 1) stop-demo.sh  → hentikan HANYA server milik project ini
-# 2) start-demo.sh → jalankan ulang (8090, fallback 8091) + health check
-# 3) status-demo.sh→ laporan akhir
+# 1) stop-demo.sh   → hentikan HANYA server milik project ini
+#                     (bootout launchd atau kill manual, sesuai mode aktif)
+# 2) start-demo.sh  → jalankan ulang (8090, fallback 8091) + health check
+# 3) status-demo.sh → laporan akhir
 # =============================================================================
 set -u
 PROJECT_DIR="$(cd "$(dirname "$0")" && pwd)"
