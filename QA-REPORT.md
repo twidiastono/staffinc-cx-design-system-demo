@@ -1,7 +1,7 @@
-# QA / Verification Report — Staffinc CX Design System v1.4.1
+# QA / Verification Report — Staffinc CX Design System v1.4.2
 
-- **Tanggal:** 19 Desember 2026 (v1.3.1) · 23 Desember 2026 (v1.4.0, v1.4.1)
-- **Versi:** v1.4.1 (re-verifikasi di atas v1.4.0 — bagian "Re-verification v1.4.1" terbaru)
+- **Tanggal:** 19 Desember 2026 (v1.3.1) · 23 Desember 2026 (v1.4.0, v1.4.1, v1.4.2)
+- **Versi:** v1.4.2 (re-verifikasi di atas v1.4.1 — bagian "Re-verification v1.4.2" terbaru)
 - **Lingkup:** 10 halaman demo + index, desktop 1440×900 & mobile 390×844
 - **Metode:** Playwright (chromium) headless — capture console error, page error, failed
   request, HTTP ≥400 per halaman; screenshot 16 file; pixel sampling (PIL) untuk verifikasi
@@ -24,6 +24,24 @@
 
 Probe fungsional: **12/12 passed** (tables 7, nav 2, feedback 2, auth 1) + probe forms
 (5 field invalid + 5 pesan error saat submit kosong; dropzone, multi-select, counter ada).
+
+---
+
+## Re-verification v1.4.2 (23 Desember 2026) — geometri header mobile (satu baris)
+
+Lingkup v1.4.2: FIX feedback user "terlalu tinggi & kurang turun" — di ≤991px
+`navbar-collapse` memaksa baris kedua (band 95px, breadcrumb menempel atas).
+Override single-row + ringkas breadcrumb <768px. Bump 1.4.1 → 1.4.2 (patch).
+
+| Check | Sebelum (v1.4.1) | Sesudah (v1.4.2) | Bukti |
+|---|---|---|---|
+| tinggi navbar mobile 390px | 95px (2 baris) | **60px (1 baris)** | DOM rect probe `geo2.js` + `screenshots/local-v142-header-mobile.png` |
+| posisi toggle/hamburger | cy 68% baris ke-2 | **cy 50%** satu baris dengan breadcrumb | probe `toggleCyRatio` |
+| breadcrumb mobile | wrap 2 baris | item aktif saja, 1 baris | probe rect LI |
+| desktop (regresi) | 62px, teks 6px, cy 0.55 | tetap ✓ | probe `geo-v142.js` |
+| Sweep penuh 11 halaman | 0 issues | 0 issues — `sweep-local.js` | sweep log |
+
+**Kesimpulan v1.4.2: PASS.**
 
 ---
 

@@ -1,4 +1,4 @@
-# Staffinc CX Design System — Bootstrap Template v1.4.1
+# Staffinc CX Design System — Bootstrap Template v1.4.2
 
 Reusable UI Design System untuk seluruh aplikasi internal **Staffinc CX**, dibangun di atas
 [Material Dashboard 2 Free (Creative Tim, MIT)](https://www.creative-tim.com/product/material-dashboard)
@@ -9,10 +9,21 @@ dengan branding resmi Staffinc CX.
 > (Workplace Workflow, Merchant Mapping, Employee Lifecycle, Deployment Management, CCTV
 > Monitoring, dsb.) cukup mengambil template ini dan mengembangkan fitur bisnis di atasnya.
 
-- **Versi:** 1.4.1
+- **Versi:** 1.4.2
 - **Stack:** HTML + Bootstrap 5 + CSS + vanilla JS (tanpa build step, tanpa dependency)
 - **License:** MIT (source template Creative Tim) + branding Staffinc CX
 - **Online demo:** <https://twidiastono.github.io/staffinc-cx-design-system-demo/> (GitHub Pages)
+
+**Yang baru di v1.4.2 (patch — FIX geometri header mobile):**
+- **Navbar satu baris di mobile** (≤991px): `.navbar-collapse` Bootstrap memaksa
+  `flex-basis:100%` sehingga ikon+toggle turun ke baris kedua → band navbar dobel
+  tinggi (95px) dan breadcrumb menempel di atas ("terlalu tinggi, kurang turun").
+  Override: `flex-basis:auto; margin-left:auto` → ikon & hamburger tetap di kanan
+  breadcrumb pada baris yang sama. tinggi band 95 → **60px**, konten terpusat
+  vertikal (cy ratio 0.50).
+- **<768px breadcrumb diringkas** ke item aktif saja (+ separator menggantung
+  disembunyikan) agar tidak wrap 2 baris.
+- Desktop tetap: band 62px, teks 6px, hamburger bare, navbar transparent.
 
 **Yang baru di v1.4.1 (patch — FIX feedback v1.4.0):**
 - **Header/navbar menyatu dengan latar page**: "kotak" yang tersisa ternyata adalah

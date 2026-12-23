@@ -1,4 +1,4 @@
-# DESIGN-SYSTEM.md — Staffinc CX Design System v1.4.1
+# DESIGN-SYSTEM.md — Staffinc CX Design System v1.4.2
 
 Dokumen ini adalah standar desain resmi untuk seluruh aplikasi internal Staffinc CX.
 Ditulis agar developer baru dapat menggunakan template **tanpa harus bertanya kembali**.
@@ -239,7 +239,7 @@ body.g-sidenav-show
 └── main.main-content
     ├── nav.navbar-main.staffinc-navbar → hamburger + breadcrumb + search + notifikasi + user dropdown
     ├── .container-fluid.py-3            → konten halaman
-    └── footer                           → © 2026 Staffinc CX — Design System v1.4.1
+    └── footer                           → © 2026 Staffinc CX — Design System v1.4.2
 ```
 
 - Konfigurasi: `NAV_GROUPS` (menu) dan `USER` (footer sidebar) di `staffinc-layout.js`.
@@ -288,6 +288,9 @@ mengalahkan aturan core `.navbar-vertical .navbar-nav .nav-link` (0,3,0).
 - Breadcrumb di kiri; search pill; dropdown notifikasi (dot kuning `#FCB900` untuk unread);
   dropdown user (avatar inisial).
 - Hamburger `#iconNavbarSidenav` muncul di bawah 1200px.
+- **v1.4.2 — mobile satu baris**: ≤991px `.navbar-collapse` di-override
+  `flex-basis:auto; margin-left:auto` (ikon+hamburger di kanan breadcrumb, baris
+  sama; band 60px). <768px breadcrumb hanya item aktif.
 
 ### 5.4 Spacing & radius
 
@@ -578,7 +581,7 @@ Larangan ringkas: dark mode paksa, gradient besar, warna di luar palette tanpa t
 ## 15. Versioning & Maintenance
 
 - **Skema:** SemVer — `major.minor.patch` di `package.json` dan footer sidebar
-  ("Design System v1.4.1").
+  ("Design System v1.4.2").
 - **Aturan bump:**
   - patch = perbaikan bug/koreksi token;
   - minor = komponen/halaman baru (additif);

@@ -473,6 +473,29 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
   padding-bottom: 0;
 }
 
+/* v1.4.2 — HEADER satu baris di mobile: `.navbar-collapse` Bootstrap memaksa
+   flex-basis 100% → baris kedua (ikon+toggle turun ke bawah) sehingga band
+   navbar dobel tinggi (95px) dan breadcrumb menempel di atas. Override:
+   basis auto + margin-left auto → ikon & hamburger tetap di kanan breadcrumb
+   pada baris yang sama; band pendek, konten terpusat vertikal (ref. user). */
+@media (max-width: 991.98px) {
+  .staffinc-navbar .navbar-collapse {
+    flex-basis: auto;
+    width: auto;
+    margin-top: 0 !important;
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .staffinc-navbar .container-fluid { flex-wrap: nowrap; }
+}
+
+/* v1.4.2 — <768px: breadcrumb diringkas ke item aktif saja (sesuai §4 tabel
+   responsive) agar satu baris dengan ikon/hamburger tidak wrap jadi 2 baris. */
+@media (max-width: 767.98px) {
+  .staffinc-navbar .breadcrumb-item:not(.active) { display: none; }
+  .staffinc-navbar .breadcrumb-item.active::before { display: none; } /* separator menggantung */
+}
+
 /* Navbar search */
 .staffinc-navbar-search .form-control {
   background-color: var(--staffinc-pale-grey);
