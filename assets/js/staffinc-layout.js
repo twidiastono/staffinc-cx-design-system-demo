@@ -1,6 +1,6 @@
 /**
  * ==========================================================================
- * STAFFINC CX DESIGN SYSTEM v1.3.1 — Shared Layout
+ * STAFFINC CX DESIGN SYSTEM v1.4.0 — Shared Layout
  * --------------------------------------------------------------------------
  * Renders the sidebar, top navbar and footer for every demo page from one
  * source of truth, so layout changes propagate everywhere.
@@ -156,7 +156,7 @@
         'border-radius-xl staffinc-navbar" id="navbarBlur" data-scroll="true">' +
         '<div class="container-fluid py-1 px-3">' +
           '<nav aria-label="breadcrumb">' +
-            '<ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">' +
+            '<ol class="breadcrumb bg-transparent mb-0 pb-0 px-0 me-sm-6 me-5">' +
               buildBreadcrumb(breadcrumbJson) +
             '</ol>' +
           '</nav>' +
@@ -219,7 +219,7 @@
                 '</ul>' +
               '</li>' +
               '<li class="nav-item d-xl-none ps-3 d-flex align-items-center">' +
-                '<a href="javascript:;" class="nav-link text-body p-0" id="iconNavbarSidenav" ' +
+                '<a href="javascript:;" class="staffinc-nav-toggle nav-link text-body p-0" id="iconNavbarSidenav" ' +
                   'aria-label="Toggle sidebar">' +
                   '<div class="sidenav-toggler-inner">' +
                     '<i class="sidenav-toggler-line"></i>' +
@@ -241,7 +241,7 @@
   function buildFooter() {
     return (
       '<footer class="staffinc-footer">' +
-        '<span>&copy; 2026 Staffinc CX &mdash; Design System v1.3.1</span>' +
+        '<span>&copy; 2026 Staffinc CX &mdash; Design System v1.4.0</span>' +
         '<span>Built on <a href="https://www.creative-tim.com/product/material-dashboard" ' +
           'target="_blank" rel="noopener">Material Dashboard 2</a> by Creative Tim</span>' +
       '</footer>'

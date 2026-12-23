@@ -1,7 +1,7 @@
-# QA / Verification Report — Staffinc CX Design System v1.3.1
+# QA / Verification Report — Staffinc CX Design System v1.4.0
 
-- **Tanggal:** 19 Desember 2026
-- **Versi:** v1.3.1 (re-verifikasi di atas v1.3 — bagian "Re-verification v1.3.1" terbaru)
+- **Tanggal:** 19 Desember 2026 (v1.3.1) · 23 Desember 2026 (v1.4.0)
+- **Versi:** v1.4.0 (re-verifikasi di atas v1.3.1 — bagian "Re-verification v1.4.0" terbaru)
 - **Lingkup:** 10 halaman demo + index, desktop 1440×900 & mobile 390×844
 - **Metode:** Playwright (chromium) headless — capture console error, page error, failed
   request, HTTP ≥400 per halaman; screenshot 16 file; pixel sampling (PIL) untuk verifikasi
@@ -24,6 +24,23 @@
 
 Probe fungsional: **12/12 passed** (tables 7, nav 2, feedback 2, auth 1) + probe forms
 (5 field invalid + 5 pesan error saat submit kosong; dropzone, multi-select, counter ada).
+
+---
+
+## Re-verification v1.4.0 (23 Desember 2026) — header & action menu
+
+Lingkup v1.4.0: FIX header (hamburger **bare** tanpa kotak; teks judul/breadcrumb turun
+2px), pola komponen baru **Action menu** (tombol footer Staffinc Yellow), bump versi
+1.3.1 → 1.4.0 (minor — additif, sesuai aturan SemVer §15 DESIGN-SYSTEM.md).
+
+| Check | Sebelum | Sesudah | Bukti |
+|---|---|---|---|
+| Background hamburger | kotak putih (wrapper tombol) | transparent, tanpa shadow | computed probe `#iconNavbarSidenav` + `screenshots/local-v140-header-mobile.png` |
+| `padding-top` breadcrumb/judul | 4px (`pt-1`) | **6px** (0.375rem, optical drop) | computed probe; root cause: utility `.pt-1 !important` Bootstrap → rule theme diberi `!important` + `pt-1` dilepas dari `staffinc-layout.js` |
+| Tombol footer Action menu | gelap | **`rgb(252, 185, 0)`** (#FCB900) | computed probe + `screenshots/local-v140-action-menu.png` |
+| Sweep penuh 11 halaman | — | 0 issues (console/pageerror/reqfail/HTTP≥400) — `sweep-local.js` |
+
+**Kesimpulan v1.4.0: PASS.** Demo online diverifikasi ulang setelah push.
 
 ---
 

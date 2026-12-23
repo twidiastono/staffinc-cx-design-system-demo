@@ -350,7 +350,7 @@
           <!-- ===================== FEEDBACK ===================== -->
           <section id="feedback" class="catalog-section card mb-4">
             <div class="card-header"><h6 class="card-title">Feedback</h6>
-              <span class="card-subtitle">Modals, toasts, tooltips, popovers, skeleton, empty / error / success states</span>
+              <span class="card-subtitle">Modals, toasts, tooltips, popovers, action menu, skeleton, empty / error / success states</span>
             </div>
             <div class="card-body">
               <h6 class="text-sm mb-2">Triggers</h6>
@@ -361,6 +361,25 @@
                 <button class="btn btn-secondary" data-bs-toggle="tooltip" title="I am a tooltip">Tooltip</button>
                 <button class="btn btn-secondary" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-title="Popover" data-bs-content="Popovers carry slightly richer content.">Popover</button>
                 <button class="btn btn-soft-grey" id="skeletonToggle" onclick="toggleSkeleton(this)">Toggle skeleton</button>
+              </div>
+
+              <!-- Action menu (v1.3.2) — pola popover aksi cepat -->
+              <h6 class="text-sm mb-2">Action menu</h6>
+              <div class="mb-4" style="max-width:16rem;">
+                <div class="staffinc-action-menu" role="group" aria-label="Quick actions">
+                  <div class="action-menu-title">
+                    <span class="action-menu-chip"><i class="material-icons-round" aria-hidden="true">bolt</i></span>
+                    Action
+                  </div>
+                  <button type="button" class="action-menu-item" onclick="StaffincUI.showToast({title:'Add new',message:'Row draft created.',type:'info'})">
+                    <i class="material-icons-round" aria-hidden="true">add</i>Add new
+                  </button>
+                  <button type="button" class="action-menu-item" onclick="StaffincUI.showToast({title:'Apply changes',message:'Changes applied.',type:'success'})">
+                    <i class="material-icons-round mi-success" aria-hidden="true">check_circle</i>Apply changes
+                  </button>
+                  <hr>
+                  <button type="button" class="btn btn-primary" onclick="StaffincUI.showToast({title:'Dismissed',message:'Action menu closed.',type:'info'})">Dismiss</button>
+                </div>
               </div>
 
               <!-- Skeleton demo -->

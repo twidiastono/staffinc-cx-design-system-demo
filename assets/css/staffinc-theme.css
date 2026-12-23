@@ -455,6 +455,20 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
 
 .staffinc-navbar .sidenav-toggler-line { background-color: var(--staffinc-text-secondary); }
 
+/* v1.4.0 — HEADER: hamburger bare (tanpa kotak/wrapper tombol) dan teks
+   judul/breadcrumb turun sedikit (center optik vertikal). */
+.staffinc-navbar .nav-link,
+.staffinc-navbar .sidenav-toggler {
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.staffinc-navbar .breadcrumb {
+  padding-top: 0.375rem !important;   /* v1.4.0: sebelumnya 0.25rem (pt-1) — optical drop;
+                                        !important karena utility Bootstrap .pt-1 pun !important */
+  padding-bottom: 0;
+}
+
 /* Navbar search */
 .staffinc-navbar-search .form-control {
   background-color: var(--staffinc-pale-grey);
@@ -1283,6 +1297,64 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
   color: var(--staffinc-text);
 }
 .popover-body { font-size: 0.8125rem; color: var(--staffinc-text-secondary); }
+
+/* ==========================================================================
+   14b. ACTION MENU — popover aksi cepat (v1.3.2)
+   Kartu putih: title + icon chip, item aksi berikon, divider, lalu tombol
+   footer Staffinc Yellow full-width (bukan gelap).
+   ========================================================================== */
+.staffinc-action-menu {
+  min-width: 15rem;
+  padding: 0.75rem;
+  background-color: var(--staffinc-white);
+  border: 0;
+  border-radius: var(--staffinc-radius-lg);
+  box-shadow: var(--staffinc-shadow-hover);
+}
+.staffinc-action-menu .action-menu-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--staffinc-text);
+}
+.staffinc-action-menu .action-menu-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background-color: var(--staffinc-text);
+  color: var(--staffinc-primary);
+}
+.staffinc-action-menu .action-menu-chip i { font-size: 1rem; }
+.staffinc-action-menu .action-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 0;
+  background: transparent;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--staffinc-text);
+  text-align: left;
+  cursor: pointer;
+}
+.staffinc-action-menu .action-menu-item:hover { background-color: var(--staffinc-pale-grey); }
+.staffinc-action-menu .action-menu-item i { font-size: 1.125rem; color: var(--staffinc-text-secondary); }
+.staffinc-action-menu .action-menu-item i.mi-success { color: var(--staffinc-success); }
+.staffinc-action-menu hr {
+  margin: 0.5rem 0;
+  border-color: var(--staffinc-border);
+  opacity: 1;
+}
+.staffinc-action-menu .btn { width: 100%; }
 
 /* ==========================================================================
    15. STATES — SKELETON, EMPTY, ERROR, SUCCESS
