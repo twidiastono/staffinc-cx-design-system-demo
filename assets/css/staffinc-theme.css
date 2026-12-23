@@ -436,17 +436,21 @@ a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
    6. LAYOUT — NAVBAR
    ========================================================================== */
 
+/* v1.4.1 — HEADER menyatu dengan latar page (abu-abu muda #F4F5F6): tanpa kartu
+   putih, tanpa border, tanpa shadow. State scroll memakai lapisan abu semi-
+   transparan agar konten yang lewat di bawah tetap terbaca. */
 .staffinc-navbar {
-  background-color: var(--staffinc-white);
-  border: 1px solid var(--staffinc-border);
-  box-shadow: var(--staffinc-shadow-card);
-  border-radius: var(--staffinc-radius-lg);
+  background-color: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
 }
 
 .staffinc-navbar.blur,
 .staffinc-navbar.shadow-blur {
-  background-color: rgba(255, 255, 255, 0.92);
-  border-color: var(--staffinc-border);
+  background-color: rgba(244, 245, 246, 0.92) !important; /* lawan .blur MD: rgba(255,255,255,.9) !important */
+  border-color: transparent;
+  box-shadow: none !important;
 }
 
 .staffinc-navbar .nav-link { color: var(--staffinc-text-secondary); }

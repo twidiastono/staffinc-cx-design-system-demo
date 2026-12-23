@@ -1,4 +1,4 @@
-# Staffinc CX Design System — Bootstrap Template v1.4.0
+# Staffinc CX Design System — Bootstrap Template v1.4.1
 
 Reusable UI Design System untuk seluruh aplikasi internal **Staffinc CX**, dibangun di atas
 [Material Dashboard 2 Free (Creative Tim, MIT)](https://www.creative-tim.com/product/material-dashboard)
@@ -9,10 +9,20 @@ dengan branding resmi Staffinc CX.
 > (Workplace Workflow, Merchant Mapping, Employee Lifecycle, Deployment Management, CCTV
 > Monitoring, dsb.) cukup mengambil template ini dan mengembangkan fitur bisnis di atasnya.
 
-- **Versi:** 1.4.0
+- **Versi:** 1.4.1
 - **Stack:** HTML + Bootstrap 5 + CSS + vanilla JS (tanpa build step, tanpa dependency)
 - **License:** MIT (source template Creative Tim) + branding Staffinc CX
 - **Online demo:** <https://twidiastono.github.io/staffinc-cx-design-system-demo/> (GitHub Pages)
+
+**Yang baru di v1.4.1 (patch — FIX feedback v1.4.0):**
+- **Header/navbar menyatu dengan latar page**: "kotak" yang tersisa ternyata adalah
+  **kartu navbar putih** (background putih + border + shadow + radius). Kini
+  `.staffinc-navbar` jadi **transparent** — menyatu dengan abu-abu muda page
+  (`#F4F5F6`) tanpa border/shadow/radius. Saat scroll, navbar memakai lapisan abu
+  semi-transparan `rgba(244,245,246,0.92)` (bukan putih) agar konten yang lewat
+  di bawah tetap terbaca.
+- Hasil v1.4.0 dipertahankan: hamburger **bare**, teks breadcrumb tetap turun 6px,
+  Action menu tombol footer kuning.
 
 **Yang baru di v1.4.0 (minor — additif; pola komponen baru):**
 - **Header/navbar**: hamburger sidebar jadi **bare** (tanpa kotak/wrapper tombol — guard

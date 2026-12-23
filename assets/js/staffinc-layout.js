@@ -1,6 +1,6 @@
 /**
  * ==========================================================================
- * STAFFINC CX DESIGN SYSTEM v1.4.0 — Shared Layout
+ * STAFFINC CX DESIGN SYSTEM v1.4.1 — Shared Layout
  * --------------------------------------------------------------------------
  * Renders the sidebar, top navbar and footer for every demo page from one
  * source of truth, so layout changes propagate everywhere.
@@ -241,7 +241,7 @@
   function buildFooter() {
     return (
       '<footer class="staffinc-footer">' +
-        '<span>&copy; 2026 Staffinc CX &mdash; Design System v1.4.0</span>' +
+        '<span>&copy; 2026 Staffinc CX &mdash; Design System v1.4.1</span>' +
         '<span>Built on <a href="https://www.creative-tim.com/product/material-dashboard" ' +
           'target="_blank" rel="noopener">Material Dashboard 2</a> by Creative Tim</span>' +
       '</footer>'

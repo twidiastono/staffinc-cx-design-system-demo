@@ -1,4 +1,4 @@
-# DESIGN-SYSTEM.md — Staffinc CX Design System v1.4.0
+# DESIGN-SYSTEM.md — Staffinc CX Design System v1.4.1
 
 Dokumen ini adalah standar desain resmi untuk seluruh aplikasi internal Staffinc CX.
 Ditulis agar developer baru dapat menggunakan template **tanpa harus bertanya kembali**.
@@ -36,7 +36,8 @@ Karakter desain:
 
 - **Modern corporate dashboard** — enterprise, bukan marketing page.
 - **Clean & minimalis** — usability di atas dekorasi; shadow minimal, gradient hampir nol.
-- **White sebagai permukaan utama** — card, sidebar, navbar; **Pale Grey (#F4F5F6) sebagai
+- **White sebagai permukaan utama** — card, sidebar; **navbar menyatu dengan latar page**
+  (transparent — v1.4.1); **Pale Grey (#F4F5F6) sebagai
   background aplikasi**; **Ivory hanya accent**; yellow hanya sebagai **accent**, bukan warna halaman.
 - **Soft grey sebagai netral** — ikon, secondary text, elemen non-aktif.
 - **Dark text untuk keterbacaan** — hitam/abu gelap boleh dan disukai untuk heading & body.
@@ -63,8 +64,8 @@ Deployment Management · CCTV Monitoring · aplikasi internal lainnya.
 |---|---|---|
 | `--staffinc-primary` | `#FCB900` | Primary button, active menu, highlight, chart utama |
 | `--staffinc-background` | `#F4F5F6` | **Main application background (Pale Grey)** — v1.3 |
-| `--staffinc-surface` | `#FFFFFF` | Card, sidebar, navbar (sama dengan `--staffinc-white`) |
-| `--staffinc-white` | `#FFFFFF` | Card, navbar, sidebar |
+| `--staffinc-surface` | `#FFFFFF` | Card, sidebar (sama dengan `--staffinc-white`); **bukan navbar sejak v1.4.1** — navbar transparent menyatu dengan latar |
+| `--staffinc-white` | `#FFFFFF` | Card, sidebar; **navbar** transparent sejak v1.4.1 (menyatu dengan Pale Grey) |
 | `--staffinc-ivory` | `#FFFFF0` | **Accent only** — highlight panel, badge, soft info (bukan background utama) |
 | `--staffinc-grey` | `#8A929D` | Neutral elements (ikon non-aktif, dashed line) |
 | `--staffinc-grey-text` | `#68717D` | Secondary text & icon, sidebar section label |
@@ -108,7 +109,7 @@ kecuali tombol aksi.
 | **Sidebar hover background** | **#F4F5F6** |
 | **Sidebar active background** | **#FCB900** (v1.3.1 — Staffinc Yellow identity; sebelumnya `#FEF4D6`) |
 | **Sidebar section label / divider** | **#68717D** / **#E5E7EB** |
-| Navbar | White |
+| Navbar | **Transparent / menyatu dengan Pale Grey** (v1.4.1 — sebelumnya white card); scroll state `rgba(244,245,246,.92)` |
 | **Main application background** | **Pale Grey `#F4F5F6`** (v1.3 — sebelumnya Ivory) |
 | Card | White |
 | Button primary | Yellow `#FCB900` + teks `#212121` (hover `#E0A500`) |
@@ -238,7 +239,7 @@ body.g-sidenav-show
 └── main.main-content
     ├── nav.navbar-main.staffinc-navbar → hamburger + breadcrumb + search + notifikasi + user dropdown
     ├── .container-fluid.py-3            → konten halaman
-    └── footer                           → © 2026 Staffinc CX — Design System v1.4.0
+    └── footer                           → © 2026 Staffinc CX — Design System v1.4.1
 ```
 
 - Konfigurasi: `NAV_GROUPS` (menu) dan `USER` (footer sidebar) di `staffinc-layout.js`.
@@ -277,7 +278,13 @@ mengalahkan aturan core `.navbar-vertical .navbar-nav .nav-link` (0,3,0).
 
 ### 5.3 Navbar
 
-- White, tinggi standar MD2, border bawah.
+- **v1.4.1 — menyatu dengan latar page**: `.staffinc-navbar` transparent (tanpa border,
+  shadow, radius) sehingga header satu permukaan dengan Pale Grey `#F4F5F6`. Tanpa
+  kartu putih. Saat scroll (`scrollY > 5`, class `.blur` dari MD), navbar memakai
+  lapisan abu semi-transparan `rgba(244,245,246,.92) !important` (lawan `.blur` MD
+  yang putih `!important`) + backdrop blur, tanpa shadow.
+- v1.4.0 dipertahankan: hamburger **bare** (tanpa wrapper tombol), breadcrumb
+  `padding-top` 6px (optical drop).
 - Breadcrumb di kiri; search pill; dropdown notifikasi (dot kuning `#FCB900` untuk unread);
   dropdown user (avatar inisial).
 - Hamburger `#iconNavbarSidenav` muncul di bawah 1200px.
@@ -571,7 +578,7 @@ Larangan ringkas: dark mode paksa, gradient besar, warna di luar palette tanpa t
 ## 15. Versioning & Maintenance
 
 - **Skema:** SemVer — `major.minor.patch` di `package.json` dan footer sidebar
-  ("Design System v1.4.0").
+  ("Design System v1.4.1").
 - **Aturan bump:**
   - patch = perbaikan bug/koreksi token;
   - minor = komponen/halaman baru (additif);

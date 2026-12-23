@@ -1,7 +1,7 @@
-# QA / Verification Report — Staffinc CX Design System v1.4.0
+# QA / Verification Report — Staffinc CX Design System v1.4.1
 
-- **Tanggal:** 19 Desember 2026 (v1.3.1) · 23 Desember 2026 (v1.4.0)
-- **Versi:** v1.4.0 (re-verifikasi di atas v1.3.1 — bagian "Re-verification v1.4.0" terbaru)
+- **Tanggal:** 19 Desember 2026 (v1.3.1) · 23 Desember 2026 (v1.4.0, v1.4.1)
+- **Versi:** v1.4.1 (re-verifikasi di atas v1.4.0 — bagian "Re-verification v1.4.1" terbaru)
 - **Lingkup:** 10 halaman demo + index, desktop 1440×900 & mobile 390×844
 - **Metode:** Playwright (chromium) headless — capture console error, page error, failed
   request, HTTP ≥400 per halaman; screenshot 16 file; pixel sampling (PIL) untuk verifikasi
@@ -24,6 +24,26 @@
 
 Probe fungsional: **12/12 passed** (tables 7, nav 2, feedback 2, auth 1) + probe forms
 (5 field invalid + 5 pesan error saat submit kosong; dropzone, multi-select, counter ada).
+
+---
+
+## Re-verification v1.4.1 (23 Desember 2026) — navbar menyatu dengan latar page
+
+Lingkup v1.4.1: FIX feedback v1.4.0 — "kotak" yang masih terlihat setelah hamburger
+dibuat bare ternyata adalah **kartu navbar putih** (`.staffinc-navbar` background
+putih + border + shadow + radius). Patch: navbar jadi **transparent** sehingga
+menyatu dengan latar page abu-abu muda `#F4F5F6`; state scroll memakai lapisan
+abu semi-transparan (lawan rule `.blur` MD yang `!important`). Bump versi
+1.4.0 → 1.4.1 (patch — bugfix, sesuai SemVer §15).
+
+| Check | Sebelum (v1.4.0) | Sesudah (v1.4.1) | Bukti |
+|---|---|---|---|
+| Background navbar (top of page) | kartu putih `rgb(255,255,255)` + shadow + radius | **transparent** — menyatu dengan page `#F4F5F6` | computed probe `#navbarBlur` + `screenshots/local-v141-header-mobile.png` |
+| Background navbar saat scroll | putih `rgba(255,255,255,.9) !important` | **abu semi-transparan** `rgba(244,245,246,.92) !important` | computed probe setelah `scrollY>5` (class `.blur` aktif) |
+| Hamburger bare + teks 6px | ✓ (v1.4.0) | tetap ✓ | computed probe (regresi) |
+| Sweep penuh 11 halaman | 0 issues | 0 issues — `sweep-local.js` | sweep log |
+
+**Kesimpulan v1.4.1: PASS.** Demo online diverifikasi ulang setelah push.
 
 ---
 
